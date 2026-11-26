@@ -7,9 +7,10 @@ import JavascriptBooks from '../assets/projectsImg/javascriptBooks.png';
 import TaskFlow from '../assets/projectsImg/taskFlow2.png';
 import NeoBooth from '../assets/projectsImg/neobooth.png';
 import Notetily from '../assets/projectsImg/notetily.png';
-import Duora from '../assets/projectsImg/duora.png';
+import Duonear from '../assets/projectsImg/duonear.png';
 import LampiranCepat from '../assets/projectsImg/lampiranCepatAI.png';
 import HakimAI from '../assets/projectsImg/hakimAI.png';
+import Skripsimu from '../assets/projectsImg/skripsimu.png';
 
 export const personalData = [
   {
@@ -24,12 +25,12 @@ export const personalData = [
   },
   {
     label: 'Location',
-    value: 'Tasikmalaya, ID',
+    value: 'Indonesia',
     color: 'text-neutral-400',
   },
   {
-    label: 'Local Time',
-    value: 'GMT+7',
+    label: 'Work Preference',
+    value: 'Remote-Ready',
     color: 'text-neutral-400',
   },
 ];
@@ -42,7 +43,7 @@ export const skillsData = [
   },
   {
     name: 'Next.js',
-    level: 88,
+    level: 90,
     category: 'Frontend',
   },
   {
@@ -56,8 +57,8 @@ export const skillsData = [
     category: 'Language',
   },
   {
-    name: 'TanStack Query',
-    level: 82,
+    name: 'Vite',
+    level: 85,
     category: 'Frontend',
   },
   {
@@ -66,19 +67,34 @@ export const skillsData = [
     category: 'Frontend',
   },
   {
-    name: 'Node.js & Express',
+    name: 'Framer Motion',
     level: 75,
+    category: 'Frontend',
+  },
+  {
+    name: 'TanStack Query',
+    level: 85,
+    category: 'Frontend',
+  },
+  {
+    name: 'React Hook Form',
+    level: 85,
+    category: 'Frontend',
+  },
+  {
+    name: 'Zod',
+    level: 80,
+    category: 'Frontend',
+  },
+  {
+    name: 'Node.js',
+    level: 80,
     category: 'Backend',
   },
   {
-    name: 'Supabase',
+    name: 'Express.js',
     level: 80,
-    category: 'Backend & Database',
-  },
-  {
-    name: 'PostgreSQL',
-    level: 70,
-    category: 'Database',
+    category: 'Backend',
   },
   {
     name: 'FastAPI',
@@ -86,8 +102,38 @@ export const skillsData = [
     category: 'Backend',
   },
   {
+    name: 'Supabase',
+    level: 85,
+    category: 'Backend & Database',
+  },
+  {
+    name: 'PostgreSQL',
+    level: 80,
+    category: 'Database',
+  },
+  {
+    name: 'Prisma',
+    level: 75,
+    category: 'Database',
+  },
+  {
+    name: 'Vitest',
+    level: 70,
+    category: 'Testing',
+  },
+  {
+    name: 'Jest',
+    level: 65,
+    category: 'Testing',
+  },
+  {
     name: 'Python',
     level: 60,
+    category: 'AI/ML',
+  },
+  {
+    name: 'TensorFlow/Keras',
+    level: 65,
     category: 'AI/ML',
   },
   {
@@ -96,19 +142,49 @@ export const skillsData = [
     category: 'AI/ML',
   },
   {
-    name: 'Three.js',
+    name: 'MobileNetV2',
     level: 65,
-    category: '3D Graphics',
+    category: 'AI/ML',
   },
   {
-    name: 'Git',
+    name: 'Groq API',
+    level: 80,
+    category: 'AI Integration',
+  },
+  {
+    name: 'OpenRouter API',
+    level: 80,
+    category: 'AI Integration',
+  },
+  {
+    name: 'Gemini API',
+    level: 75,
+    category: 'AI Integration',
+  },
+  {
+    name: 'Git & GitHub',
     level: 85,
     category: 'Tools',
   },
   {
+    name: 'GitHub Actions',
+    level: 75,
+    category: 'DevOps',
+  },
+  {
     name: 'Docker',
     level: 65,
-    category: 'Tools',
+    category: 'DevOps',
+  },
+  {
+    name: 'Web Workers',
+    level: 75,
+    category: 'Web Technologies',
+  },
+  {
+    name: 'IndexedDB',
+    level: 75,
+    category: 'Web Technologies',
   },
   {
     name: 'Figma',
@@ -120,11 +196,62 @@ export const skillsData = [
 export const projectsData = [
   {
     id: 1,
+    title: 'Skripsimu',
+    category: 'SaaS & Document Automation',
+    year: '2026',
+    label: 'Personal Project',
+    desc: 'Full-stack thesis formatting and defense preparation SaaS for university students. Automatically formats Word documents to academic standards, generates presentation slides, and provides timed thesis-defense practice with a virtual AI examiner. Features privacy-first in-browser DOCX processing through Web Workers, a resumable order system, Midtrans payment integration, and a multi-tier partner program.',
+    tech: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Web Workers',
+      'IndexedDB',
+      'Supabase',
+      'PostgreSQL',
+      'Prisma',
+      'Midtrans',
+      'Vitest',
+    ],
+    image: Skripsimu,
+    url: 'https://skripsimu.com/',
+  },
+
+  {
+    id: 2,
+    title: 'Duonear',
+    category: 'Full-Stack & Real-Time Application',
+    year: '2026',
+    label: 'Personal Project',
+    desc: 'Full-stack LDR relationship platform independently designed and deployed end-to-end, serving five couples. Features shared goals and savings tracking, daily mood check-ins, AI-powered debate mediation, an AI assistant with multi-source tool calling, and real-time Draw & Guess. Implements a Free/Plus/Pro subscription system with trial management and Mayar.id payments, webhook-driven activation, concurrency-safe PostgreSQL RPCs, and comprehensive row-level security.',
+    tech: [
+      'Next.js',
+      'TypeScript',
+      'Supabase',
+      'PostgreSQL',
+      'TanStack Query',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Groq API',
+      'OpenRouter API',
+      'Supabase Edge Functions',
+      'Zod',
+      'React Hook Form',
+      'Mayar.id',
+      'GitHub Actions',
+      'Vercel',
+    ],
+    image: Duonear,
+    url: 'https://duonear.com/',
+  },
+
+  {
+    id: 3,
     title: 'SkinAI',
     category: 'AI & Computer Vision',
     year: '2026',
     label: 'Thesis Project',
-    desc: 'AI-powered skin analysis platform using MediaPipe for facial region detection and MobileNetV2 for patch-based skin classification, with interactive heatmaps and a composite facial condition map.',
+    desc: 'AI-powered skin analysis platform with live webcam capture and image upload workflows. Implements MediaPipe-based facial region detection and cropping across four facial zones, integrated with a MobileNetV2 machine learning service through FastAPI. Visualizes patch-level skin classification results using interactive heatmaps and a composite facial condition map.',
     tech: [
       'React.js',
       'Node.js',
@@ -134,37 +261,33 @@ export const projectsData = [
       'TanStack Query',
       'MediaPipe',
       'MobileNetV2',
+      'TensorFlow/Keras',
     ],
     image: SkinAI,
     url: 'https://skinai.my.id/',
   },
+];
 
+export const additionalProjects = [
   {
-    id: 2,
-    title: 'Duora',
-    category: 'AI & Real-Time Application',
-    year: '2026',
-    label: 'Personal Project',
-    desc: 'Relationship management platform featuring shared goals, planning, daily check-ins, savings, and an AI-powered debate system with coordinated real-time interactions.',
+    title: 'Magessa',
+    image: Magessa,
+    year: '2025',
+    desc: 'Internal full-stack government application independently developed during a two-month internship, replacing manual paper-based correspondence processes. Features role-based document management and disposition workflows across five user roles, internal social-style documentation, and a QR-code-based guestbook system.',
     tech: [
-      'Next.js',
-      'TypeScript',
+      'React.js',
+      'Node.js',
+      'Express.js',
       'Supabase',
-      'TanStack Query',
-      'Tailwind CSS',
-      'Groq API',
-      'OpenRouter API',
+      'QR Code',
     ],
-    image: Duora,
-    url: 'https://duora-grow-together.vercel.app/',
+    url: 'https://magessa.vercel.app/',
   },
 
   {
-    id: 3,
     title: 'LampiranCepat.AI',
-    category: 'AI Document Automation',
+    image: LampiranCepat,
     year: '2025',
-    label: 'AI Application',
     desc: 'AI document automation platform that converts receipt and invoice images into eight editable administrative documents, with vendor-based document consolidation and Word/PDF export.',
     tech: [
       'Next.js',
@@ -172,32 +295,26 @@ export const projectsData = [
       'Gemini API',
       'OpenRouter API',
     ],
-    image: LampiranCepat,
     url: 'https://lampiran-cepat-ai.vercel.app/',
   },
 
   {
-    id: 4,
     title: 'HakimAI',
-    category: 'AI & Interactive System',
+    image: HakimAI,
     year: '2026',
-    label: 'AI Application',
     desc: 'Interactive AI courtroom simulator where users can create or select legal cases and assume roles such as judge, prosecutor, lawyer, or defendant in turn-based courtroom conversations.',
     tech: [
       'Next.js',
       'TypeScript',
       'Groq API',
     ],
-    image: HakimAI,
     url: 'https://courtroom-ai-simulator.vercel.app/',
   },
 
   {
-    id: 5,
     title: 'Notetily',
-    category: 'Productivity & Knowledge Management',
+    image: Notetily,
     year: '2025',
-    label: 'Personal Project',
     desc: 'Knowledge management app with connected note graphs, folders, favorites, archives, search, and a cleanup system for detecting duplicate, untitled, unorganized, and inactive notes.',
     tech: [
       'Next.js',
@@ -207,30 +324,9 @@ export const projectsData = [
       'React Hook Form',
       'Zod',
     ],
-    image: Notetily,
     url: 'https://notetily.vercel.app/',
   },
 
-  {
-    id: 6,
-    title: 'Magessa',
-    category: 'Enterprise System',
-    year: '2025',
-    label: 'E-Office',
-    desc: 'Internal enterprise web application for correspondence and document disposition management with five role-based access levels, internal documentation features, and a QR-code-based guestbook.',
-    tech: [
-      'React.js',
-      'Node.js',
-      'Express.js',
-      'Supabase',
-      'QR Code',
-    ],
-    image: Magessa,
-    url: 'https://magessa.vercel.app/',
-  },
-];
-
-export const additionalProjects = [
   {
     title: 'TouchlessOS',
     image: HandVirtual,
@@ -319,10 +415,10 @@ export const experiencesData = [
     period: 'Jun 2025 — Jul 2025',
     location: 'Tasikmalaya, Indonesia',
     achievements: [
-      'Independently developed Magessa, an internal web application for correspondence and document disposition management.',
-      'Implemented five role-based access levels: Admin, Head, Secretary, Division Head, and Staff.',
-      'Built internal documentation features and a QR-code-based guestbook system.',
-      'Developed the application using React.js, Node.js, Express.js, and Supabase.',
+      'Sole developer of Magessa, an internal full-stack web application for digital correspondence and organizational information management, delivered within a two-month internship.',
+      'Built a role-based document management and disposition workflow supporting five user roles: Admin, Head, Secretary, Division Head, and Staff.',
+      'Delivered an application replacing manual paper-based processes, used daily by government staff across multiple departments.',
+      'Developed internal social-style documentation features and a QR-code-based guestbook system using React.js, Node.js, Express.js, and Supabase.',
     ],
   },
 ];
@@ -333,7 +429,7 @@ export const awardsData = [
     event: 'FIT Competition 2024',
     year: '2024',
     location: 'Satya Wacana Christian University, Salatiga',
-    desc: 'Received Juara Harapan 2 in the Web Development category of FIT Competition 2024.',
+    desc: 'Received 2nd Honorable Mention in the Web Development category for the theme "Idea to Action: Creating Sustainable Solution for Smart City".',
   },
 ];
 
