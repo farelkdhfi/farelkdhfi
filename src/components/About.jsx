@@ -1,17 +1,7 @@
 import { skillsData } from '../data/personalData';
 
 const About = () => {
-  const categories = [
-    'Frontend',
-    'Language',
-    'Backend',
-    'Backend & Database',
-    'Database',
-    'AI/ML',
-    '3D Graphics',
-    'Tools',
-    'UI Design',
-  ];
+  const categories = [...new Set(skillsData.map((skill) => skill.category))];
 
   return (
     <section
@@ -62,9 +52,7 @@ const About = () => {
                   sm:leading-7
                 "
               >
-                I build thoughtful digital products with a strong focus on
-                frontend development, interaction, and practical user
-                experiences.
+                I build end-to-end web products, combining thoughtful interfaces with secure backend logic, database design, and automated testing.
               </p>
             </div>
           </div>
@@ -85,8 +73,7 @@ const About = () => {
                 lg:leading-[1.08]
               "
             >
-              I’m a frontend-focused developer who enjoys turning complex
-              ideas into{' '}
+              I’m a Full Stack Developer who turns complex ideas into{' '}
               <span className="text-neutral-400">
                 useful digital products.
               </span>
@@ -133,8 +120,7 @@ const About = () => {
                     sm:leading-6
                   "
                 >
-                  Frontend engineering, React and Next.js applications,
-                  interactive interfaces, and modern web architecture.
+                  React and Next.js applications, API design, payment integrations, real-time systems, and secure PostgreSQL workflows.
                 </p>
               </div>
 
@@ -164,9 +150,7 @@ const About = () => {
                     sm:leading-6
                   "
                 >
-                  Building with React, Next.js, TypeScript, Supabase, and
-                  modern data-fetching tools while exploring AI-powered and
-                  computer vision experiences.
+                  Co-founding Skripsimu and building full-stack products with TypeScript, Node.js, and PostgreSQL. Expanding my practical experience with NestJS and independent backend services.
                 </p>
               </div>
             </div>
@@ -232,100 +216,26 @@ const About = () => {
               border-t
               border-black/[0.08]
               sm:grid-cols-2
-              lg:grid-cols-4
+              lg:grid-cols-3
             "
           >
-            {categories.map((category, index) => {
-              const skill = skillsData.find(
-                (item) => item.category === category
-              );
-
-              if (!skill) return null;
-
-              return (
-                <div
-                  key={category}
-                  className="
-                    min-w-0
-                    border-b
-                    border-black/[0.08]
-                    px-0
-                    py-6
-                    sm:border-r
-                    sm:px-6
-                    sm:py-7
-                    lg:nth-[4n]:border-r-0
-                  "
-                >
-                  {/* Number + Level */}
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="
-                        text-[8px]
-                        uppercase
-                        tracking-[0.14em]
-                        text-neutral-400
-                        sm:text-[9px]
-                        sm:tracking-[0.16em]
-                      "
-                    >
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-
-                    <span
-                      className="
-                        text-[8px]
-                        uppercase
-                        tracking-[0.1em]
-                        text-neutral-400
-                        sm:text-[9px]
-                        sm:tracking-[0.12em]
-                      "
-                    >
-                      {skill.level}%
-                    </span>
-                  </div>
-
-                  {/* Skill */}
-                  <h3
-                    className="
-                      mt-5
-                      text-base
-                      font-medium
-                      tracking-[-0.035em]
-                      text-neutral-950
-                      sm:mt-7
-                      sm:text-lg
-                    "
-                  >
-                    {skill.name}
-                  </h3>
-
-                  {/* Progress */}
-                  <div
-                    className="
-                      mt-4
-                      h-px
-                      w-full
-                      bg-neutral-200
-                      sm:mt-5
-                    "
-                  >
-                    <div
-                      className="
-                        h-px
-                        bg-neutral-950
-                        transition-all
-                        duration-1000
-                      "
-                      style={{
-                        width: `${skill.level}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
+            {categories.map((category) => (
+              <div
+                key={category}
+                className="min-w-0 border-b border-black/[0.08] py-6 sm:px-6 sm:py-7"
+              >
+                <h3 className="text-base font-medium tracking-[-0.035em] text-neutral-950 sm:text-lg">
+                  {category}
+                </h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {skillsData.filter((skill) => skill.category === category).map((skill) => (
+                    <li key={skill.name} className="rounded-full border border-black/10 px-3 py-1 text-xs leading-5 text-neutral-600">
+                      {skill.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </div>
