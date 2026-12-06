@@ -1,4 +1,4 @@
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { personalData } from '../data/personalData';
 
 const Hero = () => {
@@ -96,50 +96,62 @@ const Hero = () => {
                             Full Stack Developer building end-to-end digital products with Next.js, TypeScript, Node.js, and PostgreSQL. Focused on secure backend architecture, real-time systems, and production web applications.
                         </p>
 
-                        <a
-                            href="#work"
-                            className="
-                                group
-                                flex
-                                w-fit
-                                items-center
-                                gap-2.5
-                                text-[9px]
-                                font-semibold
-                                uppercase
-                                tracking-[0.14em]
-                                text-neutral-950
-                                sm:gap-3
-                                sm:text-[11px]
-                                sm:tracking-[0.15em]
-                            "
-                        >
-                            Explore selected work
-
-                            <span
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-4 sm:justify-end">
+                            <a
+                                href="#work"
                                 className="
+                                    group
                                     flex
-                                    h-8
-                                    w-8
+                                    w-fit
                                     items-center
-                                    justify-center
-                                    rounded-full
-                                    border
-                                    border-black/[0.1]
-                                    transition-all
-                                    group-hover:bg-neutral-950
-                                    group-hover:text-white
-                                    sm:h-9
-                                    sm:w-9
+                                    gap-2.5
+                                    text-[9px]
+                                    font-semibold
+                                    uppercase
+                                    tracking-[0.14em]
+                                    text-neutral-950
+                                    sm:gap-3
+                                    sm:text-[11px]
+                                    sm:tracking-[0.15em]
                                 "
                             >
-                                <ArrowDown
-                                    size={13}
-                                    strokeWidth={1.5}
-                                    className="sm:h-[14px] sm:w-[14px]"
-                                />
-                            </span>
-                        </a>
+                                Explore selected work
+    
+                                <span
+                                    className="
+                                        flex
+                                        h-8
+                                        w-8
+                                        items-center
+                                        justify-center
+                                        rounded-full
+                                        border
+                                        border-black/[0.1]
+                                        transition-all
+                                        group-hover:bg-neutral-950
+                                        group-hover:text-white
+                                        sm:h-9
+                                        sm:w-9
+                                    "
+                                >
+                                    <ArrowDown
+                                        size={13}
+                                        strokeWidth={1.5}
+                                        className="sm:h-[14px] sm:w-[14px]"
+                                    />
+                                </span>
+                            </a>
+                            <a
+                                href="https://docs.google.com/document/d/11bU37DbxvSnwTtiVcfrOGNIsLsZKcKMf/edit?usp=sharing"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="View English CV (opens in a new tab)"
+                                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-neutral-950 px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950 sm:px-5 sm:text-[11px]"
+                            >
+                                View CV
+                                <ArrowUpRight size={14} strokeWidth={1.7} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                            </a>
+                        </div>
                     </div>
                 </div>
 
