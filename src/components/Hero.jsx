@@ -93,10 +93,7 @@ const Hero = () => {
                                 sm:leading-7
                             "
                         >
-                            Frontend-focused developer crafting thoughtful
-                            interfaces, interactive products, and digital
-                            experiences with React, TypeScript, and modern
-                            web technologies.
+                            Full Stack Developer building end-to-end digital products with Next.js, TypeScript, Node.js, and PostgreSQL. Focused on secure backend architecture, real-time systems, and production web applications.
                         </p>
 
                         <a
