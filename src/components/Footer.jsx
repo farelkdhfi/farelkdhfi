@@ -133,7 +133,7 @@ const Footer = () => {
               >
                 <img
                   src={me}
-                  alt="Setia Farel Muamar Kadhafi"
+                  alt="Setia Farel Kadhafi"
                   loading="lazy"
                   decoding="async"
                   className="
@@ -213,8 +213,7 @@ const Footer = () => {
                 sm:leading-7
               "
             >
-              Open to frontend engineering opportunities, collaborative
-              projects, and interesting digital products.
+              Open to remote full-stack and frontend engineering opportunities with national and international teams.
             </p>
 
             <a
@@ -291,7 +290,7 @@ const Footer = () => {
                 sm:tracking-[0.15em]
               "
             >
-              © 2026 Setia Farel Muamar Kadhafi
+              © 2026 Setia Farel Kadhafi
             </p>
 
             {/* Social */}
