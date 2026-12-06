@@ -5,11 +5,11 @@ import {
 } from '../data/personalData';
 
 const ProjectImage = ({ project, large = false }) => {
+  const Wrapper = project.url ? 'a' : 'div';
+  const linkProps = project.url ? { href: project.url, target: '_blank', rel: 'noreferrer' } : {};
   return (
-    <a
-      href={project.url}
-      target="_blank"
-      rel="noreferrer"
+    <Wrapper
+      {...linkProps}
       className="group relative block overflow-hidden rounded-[1.25rem] bg-neutral-100 sm:rounded-[1.5rem]"
     >
       <div
@@ -17,17 +17,25 @@ const ProjectImage = ({ project, large = false }) => {
           large ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[4/3]'
         }`}
       >
-        <img
-          src={project.image}
-          alt={project.title}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-        />
+        {project.url ? (
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+          />
+        ) : (
+          <div className="flex h-full flex-col justify-center bg-neutral-900 px-8 text-white sm:px-12">
+            <span className="text-xs uppercase tracking-widest text-neutral-400">Internal system</span>
+            <span className="mt-3 text-3xl font-medium tracking-tight">{project.title}</span>
+            <span className="mt-3 text-sm leading-6 text-neutral-400">Digital correspondence and organizational workflows</span>
+          </div>
+        )}
 
         <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/[0.04]" />
 
-        <div
+        {project.url && <div
           className="
             absolute bottom-3 right-3
             flex h-9 w-9
@@ -51,9 +59,9 @@ const ProjectImage = ({ project, large = false }) => {
             strokeWidth={1.5}
             className="sm:h-[15px] sm:w-[15px]"
           />
-        </div>
+        </div>}
       </div>
-    </a>
+    </Wrapper>
   );
 };
 
@@ -76,7 +84,13 @@ const ProjectMeta = ({ project }) => {
         </span>
       </div>
 
-      <p className="mt-2.5 max-w-xl text-[12px] leading-5 text-neutral-500 sm:mt-3 sm:text-[13px] sm:leading-6">
+      <ul className="mt-4 flex flex-wrap gap-2" aria-label="Project highlights">
+        {project.metrics?.map((metric) => (
+          <li key={metric} className="rounded-full border border-white/15 px-3 py-1 text-xs leading-5 text-neutral-200">{metric}</li>
+        ))}
+      </ul>
+
+      <p className="mt-2.5 max-w-xl text-[12px] leading-5 text-neutral-400 sm:mt-3 sm:text-[13px] sm:leading-6">
         {project.desc}
       </p>
 
@@ -89,6 +103,14 @@ const ProjectMeta = ({ project }) => {
             {tech}
           </span>
         ))}
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-4 text-xs text-neutral-200">
+        {project.url && <a href={project.url} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-white">Live product</a>}
+        {project.links?.map((link) => (
+          <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-white">{link.label}</a>
+        ))}
+        {!project.url && <span className="text-neutral-400">Internal application — source and demo not public</span>}
       </div>
     </div>
   );
@@ -156,8 +178,7 @@ const Projects = () => {
               lg:pb-1
           "
           >
-            A curated selection of products, experiments, and systems built
-            across different areas of web technology.
+            Commercial products, professional experience, and selected full-stack engineering projects.
           </p>
         </div>
 
@@ -212,7 +233,7 @@ const Projects = () => {
               </p>
 
               <h3 className="mt-2 text-2xl font-medium tracking-[-0.05em] text-white sm:mt-3 sm:text-3xl">
-                More experiments.
+                Additional work.
               </h3>
             </div>
 
