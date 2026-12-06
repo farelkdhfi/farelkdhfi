@@ -204,6 +204,17 @@ const Experience = () => {
           ))}
         </div>
 
+        <div className="mt-20 border-t border-black/[0.08] pt-7 sm:mt-28 sm:pt-8">
+          <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-400">Education</p>
+          <article className="mt-10 grid gap-4 border-t border-black/[0.08] py-8 sm:grid-cols-[120px_1fr_180px] sm:gap-10">
+            <span className="text-[10px] uppercase tracking-[0.12em] text-neutral-400">2026</span>
+            <div>
+              <h3 className="text-lg font-medium tracking-[-0.04em] text-neutral-950 sm:text-2xl">Universitas Siliwangi</h3>
+              <p className="mt-2 text-sm text-neutral-600">Bachelor’s degree in Informatics</p>
+            </div>
+          </article>
+        </div>
+
         {/* =====================================================
             AWARDS & RECOGNITION
         ====================================================== */}
