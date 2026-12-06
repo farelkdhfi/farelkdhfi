@@ -1,3 +1,8 @@
+import Tees from '../assets/projectsImg/Tees.png';
+import HandVirtual from '../assets/projectsImg/handVirtualRobot.png';
+import Notetily from '../assets/projectsImg/notetily.png';
+import LampiranCepat from '../assets/projectsImg/lampiranCepatAI.png';
+import HakimAI from '../assets/projectsImg/hakimAI.png';
 import Skripsimu from '../assets/projectsImg/skripsimu.png';
 import Duonear from '../assets/projectsImg/duonear.png';
 import Magessa from '../assets/projectsImg/magessa.png';
@@ -413,7 +418,73 @@ export const additionalProjects = [
     "year": "2025",
     "desc": "Interactive JavaScript learning platform with an in-browser code editor and 3D visuals.",
     "url": "https://github.com/farelkdhfi/javascript-books"
-  }
+  },
+  {
+    title: 'LampiranCepat.AI',
+    image: LampiranCepat,
+    year: '2025',
+    desc: 'AI document automation platform that converts receipt and invoice images into eight editable administrative documents, with vendor-based document consolidation and Word/PDF export.',
+    tech: [
+      'Next.js',
+      'TypeScript',
+      'Gemini API',
+      'OpenRouter API',
+    ],
+    url: 'https://lampiran-cepat-ai.vercel.app/',
+  },
+  {
+    title: 'HakimAI',
+    image: HakimAI,
+    year: '2026',
+    desc: 'Interactive AI courtroom simulator where users can create or select legal cases and assume roles such as judge, prosecutor, lawyer, or defendant in turn-based courtroom conversations.',
+    tech: [
+      'Next.js',
+      'TypeScript',
+      'Groq API',
+    ],
+    url: 'https://courtroom-ai-simulator.vercel.app/',
+  },
+  {
+    title: 'Notetily',
+    image: Notetily,
+    year: '2025',
+    desc: 'Knowledge management app with connected note graphs, folders, favorites, archives, search, and a cleanup system for detecting duplicate, untitled, unorganized, and inactive notes.',
+    tech: [
+      'Next.js',
+      'TypeScript',
+      'Supabase',
+      'TanStack Query',
+      'React Hook Form',
+      'Zod',
+    ],
+    url: 'https://notetily.vercel.app/',
+  },
+  {
+    title: 'TouchlessOS',
+    image: HandVirtual,
+    year: '2025',
+    desc: 'Interactive 3D dashboard controlled through real-time hand tracking, featuring gesture recognition, a robotic hand model, physics-based objects, and dynamic performance modes.',
+    tech: [
+      'React.js',
+      'MediaPipe',
+      'Three.js',
+      'React Three Fiber',
+      'WebGL',
+    ],
+    url: 'https://hand-robot-virtual-3d.vercel.app/',
+  },
+  {
+    title: 'TEES E-Commerce',
+    image: Tees,
+    year: '2025',
+    desc: 'Frontend e-commerce experience created for a web development competition, focused on apparel browsing and a modern shopping interface.',
+    tech: [
+      'React.js',
+      'Tailwind CSS',
+      'UI Design',
+    ],
+    url: 'https://tees-lombawdc.vercel.app/',
+  },
 ];
 
 export const experiencesData = [
