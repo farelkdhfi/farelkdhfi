@@ -8,7 +8,7 @@ import Skripsimu from '../assets/projectsImg/skripsimu.png';
 import Duonear from '../assets/projectsImg/duonear.png';
 import Magessa from '../assets/projectsImg/magessa.png';
 import SkinAI from '../assets/projectsImg/skinAI.png';
-import Tasik from '../assets/projectsImg/tasik.png';
+import Tasik from '../assets/projectsImg/tasik-ai.webp';
 import NeoBooth from '../assets/projectsImg/neobooth.png';
 import TaskFlow from '../assets/projectsImg/taskFlow2.png';
 import JavascriptBooks from '../assets/projectsImg/javascriptBooks.png';
