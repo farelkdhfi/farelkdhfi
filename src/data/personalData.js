@@ -9,7 +9,7 @@ import Duonear from '../assets/projectsImg/duonear.png';
 import Magessa from '../assets/projectsImg/magessa.png';
 import SkinAI from '../assets/projectsImg/skinAI.png';
 import Tasik from '../assets/projectsImg/tasik-ai.webp';
-import NeoBooth from '../assets/projectsImg/neobooth.png';
+import NeoBooth from '../assets/projectsImg/neobooth-engineering.webp';
 import TaskFlow from '../assets/projectsImg/taskFlow2.png';
 import JavascriptBooks from '../assets/projectsImg/javascriptBooks.png';
 
@@ -401,11 +401,38 @@ export const additionalProjects = [
     url: 'https://github.com/farelkdhfi/monis-studio',
   },
   {
+    title: 'TouchlessOS',
+    image: HandVirtual,
+    year: '2025',
+    desc: 'Interactive 3D dashboard controlled through real-time hand tracking, featuring gesture recognition, a robotic hand model, physics-based objects, and dynamic performance modes.',
+    tech: [
+      'React.js',
+      'MediaPipe',
+      'Three.js',
+      'React Three Fiber',
+      'WebGL',
+    ],
+    url: 'https://hand-robot-virtual-3d.vercel.app/',
+  },
+  {
     "title": "Tasikmalaya Smart City",
     "image": Tasik,
     "year": "2024",
     "desc": "Interactive urban operations dashboard for FIT Competition 2024, awarded 2nd Honorable Mention in Web Development.",
     "url": "https://github.com/farelkdhfi/tasikmalaya-smart-city"
+  },
+  {
+    title: 'LampiranCepat.AI',
+    image: LampiranCepat,
+    year: '2025',
+    desc: 'AI document automation platform that converts receipt and invoice images into eight editable administrative documents, with vendor-based document consolidation and Word/PDF export.',
+    tech: [
+      'Next.js',
+      'TypeScript',
+      'Gemini API',
+      'OpenRouter API',
+    ],
+    url: 'https://lampiran-cepat-ai.vercel.app/',
   },
   {
     "title": "NeoBooth",
@@ -422,26 +449,6 @@ export const additionalProjects = [
     "url": "https://github.com/farelkdhfi/task-flow"
   },
   {
-    "title": "JavaScript Books",
-    "image": JavascriptBooks,
-    "year": "2025",
-    "desc": "Interactive JavaScript learning platform with an in-browser code editor and 3D visuals.",
-    "url": "https://github.com/farelkdhfi/javascript-books"
-  },
-  {
-    title: 'LampiranCepat.AI',
-    image: LampiranCepat,
-    year: '2025',
-    desc: 'AI document automation platform that converts receipt and invoice images into eight editable administrative documents, with vendor-based document consolidation and Word/PDF export.',
-    tech: [
-      'Next.js',
-      'TypeScript',
-      'Gemini API',
-      'OpenRouter API',
-    ],
-    url: 'https://lampiran-cepat-ai.vercel.app/',
-  },
-  {
     title: 'HakimAI',
     image: HakimAI,
     year: '2026',
@@ -452,6 +459,13 @@ export const additionalProjects = [
       'Groq API',
     ],
     url: 'https://courtroom-ai-simulator.vercel.app/',
+  },
+  {
+    "title": "JavaScript Books",
+    "image": JavascriptBooks,
+    "year": "2025",
+    "desc": "Interactive JavaScript learning platform with an in-browser code editor and 3D visuals.",
+    "url": "https://github.com/farelkdhfi/javascript-books"
   },
   {
     title: 'Notetily',
@@ -467,20 +481,6 @@ export const additionalProjects = [
       'Zod',
     ],
     url: 'https://notetily.vercel.app/',
-  },
-  {
-    title: 'TouchlessOS',
-    image: HandVirtual,
-    year: '2025',
-    desc: 'Interactive 3D dashboard controlled through real-time hand tracking, featuring gesture recognition, a robotic hand model, physics-based objects, and dynamic performance modes.',
-    tech: [
-      'React.js',
-      'MediaPipe',
-      'Three.js',
-      'React Three Fiber',
-      'WebGL',
-    ],
-    url: 'https://hand-robot-virtual-3d.vercel.app/',
   },
   {
     title: 'TEES E-Commerce',
