@@ -1,3 +1,4 @@
+import MonisStudio from '../assets/projectsImg/monis-studio.webp';
 import Tees from '../assets/projectsImg/Tees.png';
 import HandVirtual from '../assets/projectsImg/handVirtualRobot.png';
 import Notetily from '../assets/projectsImg/notetily.png';
@@ -391,6 +392,14 @@ export const projectsData = [
 ];
 
 export const additionalProjects = [
+  {
+    title: 'MONIS Studio',
+    image: MonisStudio,
+    year: '2026',
+    desc: 'Interactive 3D workspace rental configurator built for a frontend developer challenge, featuring 31 products, furniture placement and rotation, first-person exploration, customizable room finishes, and simulated rental bookings.',
+    tech: ['Next.js', 'React', 'TypeScript', 'Three.js', 'Tailwind CSS', 'WebGL'],
+    url: 'https://github.com/farelkdhfi/monis-studio',
+  },
   {
     "title": "Tasikmalaya Smart City",
     "image": Tasik,
