@@ -5,7 +5,7 @@ import Notetily from '../assets/projectsImg/notetily.png';
 import LampiranCepat from '../assets/projectsImg/lampiranCepatAI.png';
 import HakimAI from '../assets/projectsImg/hakimAI.png';
 import Skripsimu from '../assets/projectsImg/skripsimu.png';
-import Duonear from '../assets/projectsImg/duonear.png';
+import Duonear from '../assets/projectsImg/duonear.webp';
 import Magessa from '../assets/projectsImg/magessa.png';
 import SkinAI from '../assets/projectsImg/skinAI.png';
 import Tasik from '../assets/projectsImg/tasik-ai.webp';
