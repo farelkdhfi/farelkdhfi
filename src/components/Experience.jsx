@@ -8,7 +8,7 @@ const Experience = () => {
   return (
     <section id="experience" className="border-t border-line py-24 sm:py-32">
       <div className="shell grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_2fr]">
-        <div className="flex items-end justify-between gap-6 lg:block">
+        <div className="flex flex-wrap items-end justify-between gap-6 lg:block">
           <h2 className="section-title">{t(ui.experience.title)}</h2>
           <img
             src={portrait}
