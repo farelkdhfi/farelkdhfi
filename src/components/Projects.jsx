@@ -112,7 +112,7 @@ const MoreProjects = () => {
                   className="aspect-[4/3] w-24 shrink-0 rounded-lg border border-line object-cover object-top sm:w-32 lg:hidden"
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-baseline justify-between gap-4">
+                  <span className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <span className="text-xl font-medium tracking-tight transition-colors group-hover:text-accent">
                       {project.title}
                     </span>
