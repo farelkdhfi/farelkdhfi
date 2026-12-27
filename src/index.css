@@ -1,52 +1,164 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap');
+@import '@fontsource-variable/gantari/wght.css';
+@import 'tailwindcss';
 
-@import "tailwindcss";
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-html {
-  scroll-behavior: smooth;
+:root {
+  color-scheme: light;
+  --ground: #edeff3;
+  --surface: #f9fafc;
+  --ink: #12151c;
+  --muted: #525a6b;
+  --line: rgb(18 21 28 / 0.15);
+  --accent: #1f3fd6;
 }
 
-
-
-/* :root {
-  font-family: 'DM Sans', sans-serif;
-  color: #171717;
-  background: #f5f5f2;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #0f1526;
+  --surface: #19213a;
+  --ink: #eef1f8;
+  --muted: #a5aec4;
+  --line: rgb(238 241 248 / 0.17);
+  --accent: #a3b5ff;
 }
 
-html {
-  scroll-behavior: smooth;
+@theme inline {
+  --font-sans: 'Gantari Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  background: #f5f5f2;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.35s, color 0.35s;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--ground);
+  }
 }
 
-* {
-  box-sizing: border-box;
+@layer components {
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .section-title {
+    font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .text-link {
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color 0.2s, color 0.2s;
+  }
+
+  .text-link:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+
+  .stack-stage {
+    position: relative;
+  }
+
+  .stack-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.9s;
+  }
+
+  .stack-canvas[data-ready] {
+    opacity: 1;
+  }
+
+  .stack-still {
+    display: none;
+  }
+
+  [data-stack='still'] .stack-still {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Height animates from 0 to the panel's natural size. */
+  .fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.45s;
+  }
+
+  .fold[data-open='true'] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .fold > div {
+    overflow: hidden;
+    min-height: 0;
+  }
 }
 
-::selection {
-  background: #171717;
-  color: #fff;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-img {
-  display: block;
-  max-width: 100%;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
-
-a {
-  text-decoration: none;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-} */

@@ -1,16 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Setia Farel Kadhafi — Full Stack Developer and Co-Founder of Skripsimu. Building end-to-end web applications with Next.js, TypeScript, Node.js, and PostgreSQL." />
+    <meta name="theme-color" content="#edeff3" />
+    <meta name="description" content="Setia Farel Kadhafi is a full stack developer and co-founder of Skripsimu, building web products with Next.js, TypeScript, Node.js, and PostgreSQL." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Setia Farel Kadhafi — Full Stack Developer" />
-    <meta property="og:description" content="Selected work, professional experience, and full-stack engineering portfolio." />
+    <meta property="og:title" content="Setia Farel Kadhafi, Full Stack Developer" />
+    <meta property="og:description" content="I build web products, from the interface down to the database." />
     <meta property="og:url" content="https://farelkdhfi.vercel.app/" />
+    <meta property="og:image" content="https://farelkdhfi.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://farelkdhfi.vercel.app/" />
-    <title>Setia Farel Kadhafi — Full Stack Developer</title>
+    <title>Setia Farel Kadhafi, Full Stack Developer</title>
+    <script>
+      // Resolve language and theme before first paint so neither one flashes.
+      (function () {
+        var root = document.documentElement;
+        var read = function (key) {
+          try { return localStorage.getItem(key); } catch (e) { return null; }
+        };
+        var asked = new URLSearchParams(location.search).get('lang');
+        var lang = asked === 'id' || asked === 'en' ? asked : read('lang');
+        if (lang !== 'id' && lang !== 'en') lang = /^id\b/i.test(navigator.language || '') ? 'id' : 'en';
+        var theme = read('theme');
+        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.lang = lang;
+        root.dataset.theme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

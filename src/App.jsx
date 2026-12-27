@@ -1,23 +1,21 @@
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Projects from './components/Projects';
-import About from './components/About';
+import Contact from './components/Contact';
 import Experience from './components/Experience';
-import Footer from './components/Footer';
+import Hero from './components/Hero';
+import Navbar from './components/Navbar';
+import Projects from './components/Projects';
+import Skills from './components/Skills';
 
 function App() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#f5f5f2] text-neutral-950">
+    <div className="overflow-x-clip">
       <Navbar />
-
-      <main>
+      <main id="content">
         <Hero />
         <Projects />
-        <About />
+        <Skills />
         <Experience />
       </main>
-
-      <Footer />
+      <Contact />
     </div>
   );
 }

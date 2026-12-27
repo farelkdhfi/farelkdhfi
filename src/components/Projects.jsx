@@ -1,317 +1,185 @@
+import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import {
-  additionalProjects,
-  projectsData,
-} from '../data/personalData';
+import { featuredProjects, moreProjects, ui } from '../data/content';
+import { usePreferences } from '../preferences/context';
 
-const ProjectImage = ({ project, large = false }) => {
-  const Wrapper = project.url ? 'a' : 'div';
-  const linkProps = project.url ? { href: project.url, target: '_blank', rel: 'noreferrer' } : {};
+const external = { target: '_blank', rel: 'noreferrer' };
+
+const Facts = ({ facts, large = false }) => {
+  const { t } = usePreferences();
   return (
-    <Wrapper
-      {...linkProps}
-      className="group relative block overflow-hidden rounded-[1.25rem] bg-neutral-100 sm:rounded-[1.5rem]"
-    >
-      <div
-        className={`relative overflow-hidden ${
-          large ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[4/3]'
-        }`}
-      >
-        {project.url ? (
-          <img
-            src={project.image}
-            alt={project.title}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-          />
-        ) : (
-          <div className="flex h-full flex-col justify-center bg-neutral-900 px-8 text-white sm:px-12">
-            <span className="text-xs uppercase tracking-widest text-neutral-400">Internal system</span>
-            <span className="mt-3 text-3xl font-medium tracking-tight">{project.title}</span>
-            <span className="mt-3 text-sm leading-6 text-neutral-400">Digital correspondence and organizational workflows</span>
-          </div>
-        )}
-
-        <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/[0.04]" />
-
-        {project.url && <div
-          className="
-            absolute bottom-3 right-3
-            flex h-9 w-9
-            translate-y-1
-            items-center justify-center
-            rounded-full
-            bg-white
-            opacity-100
-            shadow-xl
-            transition-all duration-500
-            sm:bottom-4 sm:right-4
-            sm:h-10 sm:w-10
-            sm:translate-y-2
-            sm:opacity-0
-            sm:group-hover:translate-y-0
-            sm:group-hover:opacity-100
-          "
-        >
-          <ArrowUpRight
-            size={14}
-            strokeWidth={1.5}
-            className="sm:h-[15px] sm:w-[15px]"
-          />
-        </div>}
-      </div>
-    </Wrapper>
+    <dl className={large ? 'grid w-full grid-cols-2 gap-x-8 gap-y-9' : 'flex flex-wrap gap-x-9 gap-y-5'}>
+      {facts.map((fact) => (
+        <div key={fact.label.en} className={`flex flex-col-reverse justify-end ${large ? '' : 'max-w-44'}`}>
+          <dt className="text-[0.9375rem] leading-snug text-muted">{t(fact.label)}</dt>
+          <dd className={`font-medium tabular-nums tracking-tight ${large ? 'text-5xl sm:text-6xl' : 'text-2xl'}`}>
+            {t(fact.value)}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 };
 
-const ProjectMeta = ({ project }) => {
-  return (
-    <div className="mt-4 sm:mt-5">
-      <div className="flex items-start justify-between gap-3 sm:gap-6">
-        <div className="min-w-0">
-          <p className="mb-1.5 text-[8px] font-medium uppercase tracking-[0.18em] text-neutral-400 sm:mb-2 sm:text-[9px]">
-            {project.category}
-          </p>
-
-          <h3 className="break-words text-lg font-medium tracking-[-0.045em] text-white sm:text-2xl">
-            {project.title}
-          </h3>
-        </div>
-
-        <span className="shrink-0 pt-0.5 text-[9px] text-neutral-400 sm:pt-1 sm:text-[10px]">
-          {project.year}
-        </span>
+const Shot = ({ project }) => {
+  if (!project.image) {
+    return (
+      <div className="flex items-center py-10 sm:aspect-video rounded-2xl border border-line bg-surface px-7 sm:p-12">
+        <Facts facts={project.facts} large />
       </div>
+    );
+  }
+  return (
+    <a
+      href={project.url}
+      {...external}
+      tabIndex={-1}
+      aria-hidden="true"
+      className="block aspect-video overflow-hidden rounded-2xl border border-line bg-surface"
+    >
+      <img src={project.image} alt="" loading="lazy" decoding="async" className="size-full object-cover object-top" />
+    </a>
+  );
+};
 
-      <ul className="mt-4 flex flex-wrap gap-2" aria-label="Project highlights">
-        {project.metrics?.map((metric) => (
-          <li key={metric} className="rounded-full border border-white/15 px-3 py-1 text-xs leading-5 text-neutral-200">{metric}</li>
+const Details = ({ project, showFacts }) => {
+  const { t } = usePreferences();
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-6">
+        <h3 className="text-3xl font-medium tracking-[-0.03em] sm:text-4xl">{project.title}</h3>
+        <span className="tabular-nums text-muted">{project.year}</span>
+      </div>
+      <p className="mt-1.5 text-muted">{t(project.role)}</p>
+      <p className="mt-5 text-lg leading-relaxed">{t(project.summary)}</p>
+
+      <ul className="mt-5 list-disc space-y-2 pl-5 text-muted marker:text-accent">
+        {t(project.points).map((point) => (
+          <li key={point}>{point}</li>
         ))}
       </ul>
 
-      <p className="mt-2.5 max-w-xl text-[12px] leading-5 text-neutral-400 sm:mt-3 sm:text-[13px] sm:leading-6">
-        {project.desc}
-      </p>
+      {showFacts && project.facts.length > 0 && (
+        <div className="mt-7">
+          <Facts facts={project.facts} />
+        </div>
+      )}
 
-      <div className="mt-3 flex flex-wrap gap-x-2.5 gap-y-1.5 sm:mt-4 sm:gap-x-3">
-        {project.tech.map((tech) => (
-          <span
-            key={tech}
-            className="text-[8px] uppercase tracking-[0.1em] text-neutral-400 sm:text-[9px]"
-          >
-            {tech}
-          </span>
+      <p className="mt-7 border-t border-line pt-4 text-[0.9375rem] text-muted">{project.tech.join(', ')}</p>
+
+      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-medium">
+        {project.url && (
+          <a href={project.url} {...external} className="text-link py-1">
+            {t(ui.work.visit)}
+            <span className="sr-only"> {project.title}</span>
+          </a>
+        )}
+        {project.links.map((link) => (
+          <a key={link.url} href={link.url} {...external} className="text-link py-1">
+            {t(link.label)}
+          </a>
         ))}
+        {!project.url && <p className="font-normal text-muted">{t(ui.work.internal)}</p>}
       </div>
+    </div>
+  );
+};
 
-      <div className="mt-4 flex flex-wrap gap-4 text-xs text-neutral-200">
-        {project.url && <a href={project.url} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-white">Live product</a>}
-        {project.links?.map((link) => (
-          <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-white">{link.label}</a>
-        ))}
-        {!project.url && <span className="text-neutral-400">Internal application — source and demo not public</span>}
+const MoreProjects = () => {
+  const { t } = usePreferences();
+  const [current, setCurrent] = useState(0);
+
+  return (
+    <div className="mt-28 sm:mt-40">
+      <h3 className="text-3xl font-medium tracking-[-0.03em] sm:text-4xl">{t(ui.work.moreTitle)}</h3>
+
+      <div className="mt-10 grid grid-cols-1 gap-x-16 lg:grid-cols-[1fr_26rem] xl:grid-cols-[1fr_30rem]">
+        <ul className="border-b border-line">
+          {moreProjects.map((project, index) => (
+            <li key={project.title} className="border-t border-line">
+              <a
+                href={project.url}
+                {...external}
+                onMouseEnter={() => setCurrent(index)}
+                onFocus={() => setCurrent(index)}
+                className="group flex items-start gap-5 py-5"
+              >
+                <img
+                  src={project.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-24 shrink-0 rounded-lg border border-line object-cover object-top sm:w-32 lg:hidden"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline justify-between gap-4">
+                    <span className="text-xl font-medium tracking-tight transition-colors group-hover:text-accent">
+                      {project.title}
+                    </span>
+                    <span className="flex shrink-0 items-center gap-2 tabular-nums text-muted">
+                      {project.year}
+                      <ArrowUpRight size={17} strokeWidth={1.7} aria-hidden="true" />
+                    </span>
+                  </span>
+                  <span className="mt-1 block max-w-[34rem] text-base leading-normal text-muted">{t(project.desc)}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="hidden lg:block" aria-hidden="true">
+          <div className="sticky top-28 aspect-video overflow-hidden rounded-2xl border border-line bg-surface">
+            {moreProjects.map((project, index) => (
+              <img
+                key={project.title}
+                src={project.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ${
+                  index === current ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
 };
 
 const Projects = () => {
+  const { t } = usePreferences();
+  const [lead, second, ...rest] = featuredProjects;
+
   return (
-    <section
-      id="work"
-      className="
-        overflow-hidden
-        bg-neutral-950
-        px-5 py-20
-        text-white
-        sm:px-8 sm:py-28
-        lg:px-10 lg:py-32
-      "
-    >
-      <div className="mx-auto max-w-7xl">
-        {/* HEADER */}
-        <div
-          className="
-            mb-14
-            flex flex-col
-            gap-6
-            sm:mb-20
-            lg:mb-24
-            lg:flex-row
-            lg:items-end
-            lg:justify-between
-          "
-        >
-          <div>
-            <p className="text-[9px] font-medium uppercase tracking-[0.2em] text-neutral-500 sm:text-[10px]">
-              01 — Selected Work
-            </p>
-
-            <h2
-              className="
-                mt-3
-                text-[2.75rem]
-                font-medium
-                leading-[0.95]
-                tracking-[-0.06em]
-                text-white
-                sm:mt-4
-                sm:text-6xl
-              "
-            >
-              Selected
-              <br />
-              <span className="text-neutral-600">work.</span>
-            </h2>
-          </div>
-
-          <p
-            className="
-              max-w-md
-              text-[12px]
-              leading-5
-              text-neutral-500
-              sm:max-w-xs
-              sm:text-sm
-              sm:leading-6
-              lg:pb-1
-          "
-          >
-            Commercial products, professional experience, and selected full-stack engineering projects.
-          </p>
+    <section id="work" className="py-24 sm:py-32">
+      <div className="shell">
+        <div className="max-w-2xl">
+          <h2 className="section-title">{t(ui.work.title)}</h2>
+          <p className="mt-5 text-lg text-muted">{t(ui.work.intro)}</p>
         </div>
 
-        {/* SELECTED PROJECTS */}
-        <div
-          className="
-            grid
-            grid-cols-1
-            gap-x-8
-            gap-y-14
-            sm:grid-cols-2
-            sm:gap-y-16
-            lg:gap-x-10
-            lg:gap-y-20
-          "
-        >
-          {projectsData.map((project, index) => (
-            <article key={project.id} className="min-w-0">
-              <div className="mb-3 flex items-center justify-between sm:mb-4">
-                <span className="text-[9px] font-medium tracking-[0.15em] text-neutral-600 sm:text-[10px]">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-
-                <span className="text-[9px] uppercase tracking-[0.15em] text-neutral-600 sm:text-[10px]">
-                  {project.label}
-                </span>
-              </div>
-
-              <ProjectImage project={project} large />
-              <ProjectMeta project={project} />
+        <div className="mt-14 space-y-20 sm:mt-20 sm:space-y-28">
+          {[lead, second].map((project) => (
+            <article key={project.title} className="grid items-start gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+              <Shot project={project} />
+              <Details project={project} showFacts />
             </article>
           ))}
-        </div>
 
-        {/* MORE WORK */}
-        <div className="mt-24 border-t border-white/[0.08] pt-8 sm:mt-32 sm:pt-10 lg:mt-40">
-          {/* MORE WORK HEADER */}
-          <div
-            className="
-              mb-8
-              flex flex-col
-              gap-4
-              sm:mb-10
-              sm:flex-row
-              sm:items-end
-              sm:justify-between
-            "
-          >
-            <div>
-              <p className="text-[9px] font-medium uppercase tracking-[0.2em] text-neutral-600 sm:text-[10px]">
-                02 — More Work
-              </p>
-
-              <h3 className="mt-2 text-2xl font-medium tracking-[-0.05em] text-white sm:mt-3 sm:text-3xl">
-                Additional work.
-              </h3>
-            </div>
-
-            <span className="text-[9px] uppercase tracking-[0.15em] text-neutral-600 sm:text-[10px]">
-              {String(additionalProjects.length).padStart(2, '0')} projects
-            </span>
-          </div>
-
-          {/* ADDITIONAL PROJECTS */}
-          <div
-            className="
-              grid
-              grid-cols-1
-              gap-x-5
-              gap-y-12
-              sm:grid-cols-2
-              sm:gap-y-14
-              lg:grid-cols-3
-              lg:gap-y-16
-            "
-          >
-            {additionalProjects.map((project, index) => (
-              <article key={project.title} className="min-w-0">
-                <div className="mb-3 flex justify-between text-[8px] uppercase tracking-[0.15em] text-neutral-600 sm:text-[9px]">
-                  <span>
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-
-                  <span>{project.year}</span>
-                </div>
-
-                <ProjectImage project={project} />
-
-                <div className="mt-3 flex items-start justify-between gap-4 sm:mt-4 sm:gap-5">
-                  <div className="min-w-0">
-                    <h4 className="break-words text-base font-medium tracking-[-0.04em] text-white sm:text-lg">
-                      {project.title}
-                    </h4>
-
-                    <p className="mt-1.5 max-w-md text-[11px] leading-5 text-neutral-500 sm:mt-2 sm:text-xs">
-                      {project.desc}
-                    </p>
-                  </div>
-
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="
-                      mt-0.5
-                      flex
-                      h-8
-                      w-8
-                      shrink-0
-                      items-center
-                      justify-center
-                      rounded-full
-                      text-neutral-500
-                      transition-colors
-                      hover:bg-white/[0.06]
-                      hover:text-white
-                      sm:h-auto
-                      sm:w-auto
-                      sm:rounded-none
-                    "
-                    aria-label={`Open ${project.title}`}
-                  >
-                    <ArrowUpRight
-                      size={15}
-                      strokeWidth={1.4}
-                      className="sm:h-4 sm:w-4"
-                    />
-                  </a>
-                </div>
+          <div className="grid grid-cols-1 gap-x-14 gap-y-20 lg:grid-cols-2">
+            {rest.map((project) => (
+              <article key={project.title} className="grid min-w-0 grid-cols-1 content-start gap-8">
+                <Shot project={project} />
+                <Details project={project} />
               </article>
             ))}
           </div>
         </div>
+
+        <MoreProjects />
       </div>
     </section>
   );

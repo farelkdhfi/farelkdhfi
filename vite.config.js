@@ -8,4 +8,6 @@ export default defineConfig({
     react(),
     tailwindcss()
   ],
+  // three.js is its own lazily loaded chunk of about 590 kB (150 kB gzipped).
+  build: { chunkSizeWarningLimit: 650 },
 })
