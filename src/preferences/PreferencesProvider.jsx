@@ -24,7 +24,7 @@ const PreferencesProvider = ({ children }) => {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0f1526' : '#edeff3');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff');
     setStageTheme(theme);
   }, [theme]);
 

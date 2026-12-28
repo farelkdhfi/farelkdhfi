@@ -5,8 +5,8 @@
 
 :root {
   color-scheme: light;
-  --ground: #edeff3;
-  --surface: #f9fafc;
+  --ground: #ffffff;
+  --surface: #f5f6f8;
   --ink: #12151c;
   --muted: #525a6b;
   --line: rgb(18 21 28 / 0.15);
@@ -15,11 +15,11 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ground: #0f1526;
-  --surface: #19213a;
-  --ink: #eef1f8;
-  --muted: #a5aec4;
-  --line: rgb(238 241 248 / 0.17);
+  --ground: #000000;
+  --surface: #101114;
+  --ink: #f4f5f7;
+  --muted: #a3a8b4;
+  --line: rgb(244 245 247 / 0.18);
   --accent: #a3b5ff;
 }
 

@@ -1,103 +1,127 @@
 /**
  * "The Stack": the portfolio's single 3D object.
  *
- * Three plates (interface, API, data) held together by four posts (testing
- * and delivery). One renderer and one canvas are shared by every section; the
- * canvas element is moved into whichever stage is on screen.
+ * Three plates (interface, API, data) on four posts (testing and delivery),
+ * wired up as a marble run: see journey.js for what the balls mean. One
+ * renderer and one canvas are shared by every section; the canvas element is
+ * moved into whichever stage is on screen.
  */
 import {
+  BoxGeometry,
   CanvasTexture,
-  CatmullRomCurve3,
   Color,
   CylinderGeometry,
   DirectionalLight,
-  ExtrudeGeometry,
+  DynamicDrawUsage,
+  Float32BufferAttribute,
   Group,
+  InstancedMesh,
   MathUtils,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
-  MeshPhysicalMaterial,
   MeshStandardMaterial,
+  NeutralToneMapping,
   PCFShadowMap,
   PerspectiveCamera,
   PlaneGeometry,
   PMREMGenerator,
+  Quaternion,
   Raycaster,
   Scene,
-  Shape,
   SphereGeometry,
   TorusGeometry,
-  TubeGeometry,
-  NeutralToneMapping,
   Vector2,
   Vector3,
   WebGLRenderer,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {
+  apiTracks,
+  BALL,
+  BUTTON,
+  createJourney,
+  INLET,
+  interfaceTrack,
+  OUTLETS,
+  ROUTER,
+} from './journey';
+import { glyphs, merge, plate, rails } from './shapes';
 
 const SIZE = 3.4;
 const THICKNESS = 0.3;
 const POST_OFFSET = 1.36;
+const RAIL_Y = THICKNESS + 0.03;
+const BALL_Y = THICKNESS + BALL + 0.02;
+const DRUM_TOP = THICKNESS + 0.14;
 
-/** Bottom to top, matching the layer ids used by the About section. */
+/** Bottom to top, matching the layer ids used by the skills section. */
 const LAYERS = ['data', 'api', 'interface'];
 
 /** How far apart the plates sit once each section has settled. */
-const REST = { hero: 0.46, about: 1, contact: 0.04 };
+const REST = { hero: 0.62, about: 1.05, contact: 0.16 };
 
 const THEMES = {
-  light: { cobalt: '#1f3fd6', ceramic: '#f3f4f7', glass: '#b3c4ff', dim: '#ced3de', env: 0.6, key: 1.9, shadow: 0.34 },
-  dark: { cobalt: '#2f52f2', ceramic: '#e3e7f1', glass: '#b9c7ff', dim: '#4a5470', env: 0.4, key: 1.7, shadow: 0.6 },
+  light: {
+    cobalt: '#1f3fd6', ceramic: '#e9ecf3', glass: '#b3c4ff', dim: '#d5d9e2', rail: '#8d96a8',
+    pale: '#a9bbff', strong: '#1f3fd6', ink: '#232733', env: 0.62, key: 1.9, ground: '#0a1030', shadow: 0.26,
+  },
+  dark: {
+    cobalt: '#2f52f2', ceramic: '#e6e9f1', glass: '#a9bbff', dim: '#3c4358', rail: '#aab3c6',
+    pale: '#a9bbff', strong: '#3a5cff', ink: '#e6e9f1', env: 0.42, key: 1.8, ground: '#2f52f2', shadow: 0.24,
+  },
 };
 
-/** Rounded plate lying flat, with its underside at y = 0. */
-const plate = (width, depth, height, radius, bevel) => {
-  const x = width / 2;
-  const y = depth / 2;
-  const shape = new Shape();
-  shape.moveTo(-x + radius, -y);
-  shape.lineTo(x - radius, -y);
-  shape.absarc(x - radius, -y + radius, radius, -Math.PI / 2, 0);
-  shape.lineTo(x, y - radius);
-  shape.absarc(x - radius, y - radius, radius, 0, Math.PI / 2);
-  shape.lineTo(-x + radius, y);
-  shape.absarc(-x + radius, y - radius, radius, Math.PI / 2, Math.PI);
-  shape.lineTo(-x, -y + radius);
-  shape.absarc(-x + radius, -y + radius, radius, Math.PI, Math.PI * 1.5);
+/**
+ * Icons around the object. `spot` is a fraction of the visible area, `depth`
+ * sets how strongly each one drifts, and `layer` is when it shows in skills.
+ */
+const ICONS = [
+  { glyph: 'code', spot: [-0.7, 0.66], depth: 1.5, size: 1.05, tone: 'strong', layer: 'interface', turn: 0.35, home: true },
+  { glyph: 'cursor', spot: [0.74, 0.62], depth: 0.8, size: 0.8, tone: 'ink', layer: 'interface', turn: -0.3, home: true },
+  { glyph: 'braces', spot: [0.76, -0.62], depth: 1.9, size: 1, tone: 'pale', layer: 'api', turn: -0.35, home: true },
+  { glyph: 'branch', spot: [-0.76, -0.6], depth: 1.1, size: 0.85, tone: 'strong', layer: 'delivery', turn: 0.3, home: true },
+  { glyph: 'database', spot: [-0.74, 0.62], depth: 1.2, size: 0.85, tone: 'strong', layer: 'data', turn: 0.3, home: false },
+];
 
-  const geometry = new ExtrudeGeometry(shape, {
-    depth: height - bevel * 2,
-    bevelEnabled: true,
-    bevelThickness: bevel,
-    bevelSize: bevel,
-    bevelOffset: -bevel,
-    bevelSegments: 5,
-    curveSegments: 18,
-  });
-  geometry.rotateX(-Math.PI / 2);
-  geometry.translate(0, bevel, 0);
-  return geometry;
-};
+/** Applied in order, one step at a time, when frames take too long. */
+const QUALITY = [
+  { pixels: 1.75, shadows: true },
+  { pixels: 1.25, shadows: true },
+  { pixels: 1, shadows: false },
+];
 
-const shadowTexture = () => {
+const softDisc = () => {
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 256;
+  canvas.width = canvas.height = 128;
   const context = canvas.getContext('2d');
-  const gradient = context.createRadialGradient(128, 128, 20, 128, 128, 128);
-  gradient.addColorStop(0, 'rgba(8,12,32,1)');
-  gradient.addColorStop(0.45, 'rgba(8,12,32,0.5)');
-  gradient.addColorStop(1, 'rgba(8,12,32,0)');
+  const gradient = context.createRadialGradient(64, 64, 8, 64, 64, 64);
+  gradient.addColorStop(0, 'rgba(255,255,255,1)');
+  gradient.addColorStop(0.45, 'rgba(255,255,255,0.5)');
+  gradient.addColorStop(1, 'rgba(255,255,255,0)');
   context.fillStyle = gradient;
-  context.fillRect(0, 0, 256, 256);
+  context.fillRect(0, 0, 128, 128);
   return new CanvasTexture(canvas);
 };
 
+/** A ball with a pale band, so its rolling is visible. */
+const ballGeometry = () => {
+  const geometry = new SphereGeometry(BALL, 24, 18);
+  const { position } = geometry.attributes;
+  const colors = [];
+  for (let i = 0; i < position.count; i += 1) {
+    const band = Math.abs(position.getY(i)) < BALL * 0.26;
+    colors.push(...(band ? [1, 1, 1] : [0.012, 0.05, 0.67]));
+  }
+  geometry.setAttribute('color', new Float32BufferAttribute(colors, 3));
+  return geometry;
+};
+
 export const createStack = ({ reducedMotion }) => {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.toneMapping = NeutralToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
-  renderer.transmissionResolutionScale = 0.6;
 
   const canvas = renderer.domElement;
   canvas.className = 'stack-canvas';
@@ -112,124 +136,142 @@ export const createStack = ({ reducedMotion }) => {
   key.position.set(-3.5, 7, 3);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
-  key.shadow.radius = 6;
+  key.shadow.radius = 4;
   key.shadow.bias = -0.0006;
   key.shadow.normalBias = 0.03;
-  Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 16 });
+  Object.assign(key.shadow.camera, { left: -3.4, right: 3.4, top: 3.4, bottom: -3.4, near: 1, far: 14 });
   scene.add(key);
 
   const camera = new PerspectiveCamera(24, 1, 0.1, 60);
-  const direction = new Vector3(0, 0.62, 1).normalize();
+  const direction = new Vector3(0, 0.66, 1).normalize();
 
   /* ---------- materials ---------- */
+  const glossy = (options) => new MeshStandardMaterial({ roughness: 0.34, ...options });
   const material = {
-    data: new MeshPhysicalMaterial({ roughness: 0.34, clearcoat: 0.6, clearcoatRoughness: 0.25 }),
-    api: new MeshPhysicalMaterial({ roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.4 }),
-    interface: new MeshPhysicalMaterial({
-      roughness: 0.32,
-      transmission: 0.92,
-      thickness: 0.35,
-      ior: 1.3,
-      clearcoat: 0.15,
-      clearcoatRoughness: 0.3,
-      specularIntensity: 0.35,
-      envMapIntensity: 0.5,
-    }),
-    ceramic: new MeshPhysicalMaterial({ roughness: 0.42, clearcoat: 0.3 }),
-    accent: new MeshPhysicalMaterial({ roughness: 0.3, clearcoat: 0.6 }),
+    data: glossy(),
+    api: glossy({ roughness: 0.46 }),
+    // Plain alpha rather than real transmission: that needs a second render of
+    // the whole scene, and it blurs the balls rolling underneath.
+    interface: glossy({ roughness: 0.16, transparent: true, opacity: 0.46, depthWrite: false }),
+    ceramic: glossy({ roughness: 0.42 }),
+    accent: glossy({ roughness: 0.3 }),
+    router: glossy({ roughness: 0.3 }),
+    rail: new MeshStandardMaterial({ roughness: 0.3, metalness: 0.7 }),
     post: new MeshStandardMaterial({ roughness: 0.28, metalness: 0.9 }),
-    collar: new MeshPhysicalMaterial({ roughness: 0.25, clearcoat: 0.8 }),
+    drum: glossy({ roughness: 0.42 }),
+    ball: glossy({ roughness: 0.22, vertexColors: true }),
+    strong: glossy({ roughness: 0.26 }),
+    pale: glossy({ roughness: 0.26 }),
+    ink: glossy({ roughness: 0.55 }),
   };
 
   const rig = new Group();
   scene.add(rig);
 
-  const solid = (geometry, meshMaterial, parent, x = 0, y = 0, z = 0) => {
+  const add = (parent, geometry, meshMaterial, casts = true) => {
     const mesh = new Mesh(geometry, meshMaterial);
-    mesh.position.set(x, y, z);
-    mesh.castShadow = true;
+    mesh.castShadow = casts;
     mesh.receiveShadow = true;
     parent.add(mesh);
     return mesh;
   };
+  const addInstances = (parent, geometry, meshMaterial, count) => {
+    const mesh = new InstancedMesh(geometry, meshMaterial, count);
+    mesh.instanceMatrix.setUsage(DynamicDrawUsage);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.frustumCulled = false;
+    parent.add(mesh);
+    return mesh;
+  };
 
-  const layers = Object.fromEntries(
-    LAYERS.map((id) => {
-      const group = new Group();
-      rig.add(group);
-      const slab = solid(plate(SIZE, SIZE, THICKNESS, 0.52, 0.045), material[id], group);
-      slab.userData.layer = id;
-      return [id, group];
-    }),
-  );
-  // Glass should tint what is below it, not black it out.
-  layers.interface.children[0].castShadow = false;
-
-  /* Interface: a small page layout in relief. */
-  const relief = (w, d, x, z, meshMaterial, height = 0.075) =>
-    solid(plate(w, d, height, Math.min(w, d, 0.36) * 0.32, 0.018), meshMaterial, layers.interface, x, THICKNESS, z);
-  relief(2.1, 0.2, 0, -1.2, material.ceramic);
-  relief(1.5, 1.24, -0.42, -0.28, material.ceramic);
-  relief(0.72, 0.54, 0.86, -0.63, material.ceramic);
-  relief(0.72, 0.54, 0.86, 0.07, material.ceramic);
-  relief(1.0, 0.3, -0.67, 0.86, material.accent, 0.11);
-  relief(1.24, 0.12, 0.6, 0.86, material.ceramic);
-
-  /* API: one entry point routed to several services. */
-  const node = new CylinderGeometry(0.17, 0.17, 0.12, 40);
-  const top = THICKNESS + 0.03;
-  solid(new CylinderGeometry(0.27, 0.27, 0.13, 48), material.accent, layers.api, -1.02, top, 0);
-  [-0.96, 0, 0.96].forEach((z) => {
-    solid(node, material.accent, layers.api, 1.02, top, z);
-    const curve = new CatmullRomCurve3(
-      [
-        new Vector3(-1.02, top, 0),
-        new Vector3(-0.45, top, z * 0.12),
-        new Vector3(0.05, top, z * 0.72),
-        new Vector3(0.45, top, z),
-        new Vector3(1.02, top, z),
-      ],
-      false,
-      'catmullrom',
-      0.4,
-    );
-    solid(new TubeGeometry(curve, 48, 0.042, 12), material.post, layers.api);
+  /* ---------- plates ---------- */
+  const hole = 0.17;
+  const holes = {
+    data: [],
+    api: OUTLETS.map(({ x, z }) => ({ x, z, r: hole })),
+    interface: [{ ...INLET, r: hole }],
+  };
+  const layers = {};
+  const slabs = LAYERS.map((id) => {
+    layers[id] = new Group();
+    rig.add(layers[id]);
+    // Glass should tint what is below it, not black it out.
+    const slab = add(layers[id], plate(SIZE, SIZE, THICKNESS, 0.52, 0.045, holes[id]), material[id], id !== 'interface');
+    slab.userData.layer = id;
+    return slab;
   });
+  const rim = ({ x, z }) => new TorusGeometry(hole + 0.02, 0.024, 10, 32).rotateX(Math.PI / 2).translate(x, THICKNESS, z);
 
-  /* Data: rows of storage drums. */
-  const drum = new CylinderGeometry(0.32, 0.32, 0.12, 48);
-  const cap = new SphereGeometry(0.05, 20, 12);
-  [-0.86, 0, 0.86].forEach((x) =>
-    [-0.86, 0, 0.86].forEach((z) => {
-      solid(drum, material.ceramic, layers.data, x, THICKNESS + 0.03, z);
-      solid(cap, material.accent, layers.data, x, THICKNESS + 0.08, z);
-    }),
+  /* Interface: a small page with a button, cards, and a live chart. */
+  const relief = (w, d, x, z, height = 0.07) =>
+    plate(w, d, height, Math.min(w, d, 0.36) * 0.32, 0.018).translate(x, THICKNESS, z);
+  add(
+    layers.interface,
+    merge([
+      relief(2.1, 0.2, 0, -1.2),
+      relief(1.5, 1.24, -0.42, -0.28),
+      relief(0.72, 0.54, 0.86, -0.63),
+      relief(0.72, 0.54, 0.86, 0.07),
+    ]),
+    material.ceramic,
+    false,
   );
+  add(layers.interface, rim(INLET), material.accent, false);
+  add(layers.interface, merge(rails(interfaceTrack, RAIL_Y, hole)), material.rail, false);
+  const button = add(layers.interface, plate(0.66, 0.4, 0.14, 0.15, 0.03), material.accent);
+  button.position.set(BUTTON.x, THICKNESS, BUTTON.z);
+  const bars = addInstances(layers.interface, new BoxGeometry(0.17, 1, 0.17).translate(0, 0.5, 0), material.accent, 4);
 
-  /* Posts, with collars that travel between layers when the stack is open. */
-  const posts = [];
-  const collars = [];
-  const postGeometry = new CylinderGeometry(0.055, 0.055, 1, 24);
-  const collarGeometry = new TorusGeometry(0.1, 0.042, 14, 36).rotateX(Math.PI / 2);
-  [
+  /* API: one inlet, a router, three routes. */
+  add(layers.api, merge(apiTracks.flatMap((path) => rails(path, RAIL_Y, hole))), material.rail, false);
+  add(layers.api, merge(OUTLETS.map(rim)), material.accent, false);
+  const router = add(layers.api, new CylinderGeometry(0.25, 0.25, 0.05, 40), material.router, false);
+  router.position.set(ROUTER.x, THICKNESS + 0.012, ROUTER.z);
+
+  /* Data: rows of storage drums. The first three sit under the outlets. */
+  const drumSpots = [-1.02, -0.06, 0.9].flatMap((x) => OUTLETS.map(({ z }) => ({ x, z })));
+  const drums = addInstances(layers.data, new CylinderGeometry(0.31, 0.31, 0.14, 40), material.drum, drumSpots.length);
+
+  /* Posts and rings. Rings 0-3 rest on top; the rest carry responses. */
+  const corners = [
     [-1, -1],
     [1, -1],
     [1, 1],
     [-1, 1],
-  ].forEach(([x, z]) => {
-    posts.push(solid(postGeometry, material.post, rig, x * POST_OFFSET, 0, z * POST_OFFSET));
-    collars.push(solid(collarGeometry, material.collar, rig, x * POST_OFFSET, 0, z * POST_OFFSET));
-  });
+  ].map(([x, z]) => ({ x: x * POST_OFFSET, z: z * POST_OFFSET }));
+  const posts = add(
+    rig,
+    merge(corners.map(({ x, z }) => new CylinderGeometry(0.055, 0.055, 1, 20).translate(x, 0, z))),
+    material.post,
+  );
+  const RINGS = 10;
+  const rings = addInstances(rig, new TorusGeometry(0.1, 0.042, 12, 30).rotateX(Math.PI / 2), material.accent, RINGS);
+  const BALLS = 6;
+  const balls = addInstances(rig, ballGeometry(), material.ball, BALLS);
 
   const ground = new Mesh(
-    new PlaneGeometry(5.6, 5.6).rotateX(-Math.PI / 2),
-    new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }),
+    new PlaneGeometry(5.8, 5.8).rotateX(-Math.PI / 2),
+    new MeshBasicMaterial({ map: softDisc(), transparent: true, depthWrite: false, toneMapped: false }),
   );
   rig.add(ground);
 
+  /* ---------- floating icons ---------- */
+  const sky = new Group();
+  scene.add(sky);
+  const icons = ICONS.map((icon, index) => {
+    const mesh = add(sky, glyphs[icon.glyph](), material[icon.tone], false);
+    mesh.receiveShadow = false;
+    return { ...icon, mesh, index, shown: 0 };
+  });
+
   /* ---------- state ---------- */
-  const now = { open: 1.1, yaw: 0, tilt: 0, delivery: 0, lift: { data: 0, api: 0, interface: 0 }, dim: { data: 0, api: 0, interface: 0 } };
-  const goal = { open: 0.12, yaw: 0, tilt: 0 };
+  const journey = createJourney();
+  const each = (value) => ({ data: value, api: value, interface: value });
+  const now = { open: 1.2, yaw: 0, tilt: 0, delivery: 0, scroll: 0, lift: each(0), dim: each(0), bars: [0, 0, 0, 0] };
+  const goal = { open: REST.hero };
+  const pointer = { x: 0, y: 0 };
+  const view = { width: 1, height: 1 };
   let stage = null;
   let mode = 'hero';
   let active = null;
@@ -238,43 +280,135 @@ export const createStack = ({ reducedMotion }) => {
   let last = 0;
   let time = 0;
   let distance = 12;
-  const pointer = { x: 0, y: 0 };
-  const scratch = new Color();
+  let scroll = 0;
+
+  const matrix = new Matrix4();
+  const position = new Vector3();
+  const scale = new Vector3();
+  const still = new Quaternion();
+  const spin = new Quaternion();
+  const axis = new Vector3();
+  const color = new Color();
+  const cobalt = new Color();
+  const ceramic = new Color();
   const dimColor = new Color();
 
+  const place = (mesh, index, x, y, z, sx, sy = sx, sz = sx, rotation = still) => {
+    matrix.compose(position.set(x, y, z), rotation, scale.set(sx, sy, sz));
+    mesh.setMatrixAt(index, matrix);
+  };
+
   const layout = () => {
-    const gap = 0.16 + now.open * 0.62;
+    const gap = 0.2 + now.open * 0.62;
     let y = 0;
     LAYERS.forEach((id, index) => {
-      if (index > 0) y += THICKNESS + gap + (now.lift[id] + now.lift[LAYERS[index - 1]]) * 0.3;
+      if (index > 0) y += THICKNESS + gap + (now.lift[id] + now.lift[LAYERS[index - 1]]) * 0.24;
       layers[id].position.y = y;
     });
     const height = y + THICKNESS;
-    const span = height + 0.26;
-    posts.forEach((post) => {
-      post.scale.set(1 + now.delivery * 0.5, span, 1 + now.delivery * 0.5);
-      post.position.y = height / 2;
-    });
-    // Collars rest just above the top plate and only move once there is room.
-    const travel = MathUtils.clamp((now.open - 0.5) * 2, 0, 1);
-    const low = layers.data.position.y + THICKNESS + 0.1;
-    const high = layers.interface.position.y - 0.1;
-    collars.forEach((collar, index) => {
-      const phase = reducedMotion ? 0.5 : 0.5 - 0.5 * Math.cos(time * 0.55 + index * 1.7);
-      collar.position.y = MathUtils.lerp(height + 0.04, MathUtils.lerp(low, high, phase), travel);
-      collar.scale.setScalar(1 + now.delivery * 0.35);
-    });
+    posts.scale.y = height + 0.26;
+    posts.position.y = height / 2;
     ground.position.y = -0.34;
     rig.position.y = -height / 2;
+    return height;
+  };
+
+  const draw = (height) => {
+    const { state } = journey;
+    const base = {
+      interface: layers.interface.position.y + BALL_Y,
+      api: layers.api.position.y + BALL_Y,
+      data: layers.data.position.y + DRUM_TOP + BALL,
+    };
+
+    for (let i = 0; i < BALLS; i += 1) {
+      const ball = state.balls[i];
+      if (!ball) {
+        place(balls, i, 0, 0, 0, 0);
+      } else {
+        const y = {
+          interface: base.interface + ball.hop,
+          toApi: base.interface - ball.fall,
+          api: base.api + ball.hop,
+          toData: base.api - ball.fall,
+          stored: base.data - ball.sink * BALL * 2,
+        }[ball.phase];
+        // Turn the ball around the axis across its direction of travel.
+        ball.spin ??= new Quaternion().setFromAxisAngle(axis.set(1, 0, 0), 0.5);
+        const dx = ball.x - (ball.px ?? ball.x);
+        const dz = ball.z - (ball.pz ?? ball.z);
+        const moved = Math.hypot(dx, dz);
+        if (moved > 0.0001 && moved < 0.5) {
+          ball.spin.premultiply(spin.setFromAxisAngle(axis.set(dz / moved, 0, -dx / moved), moved / BALL));
+        }
+        ball.px = ball.x;
+        ball.pz = ball.z;
+        place(balls, i, ball.x, y, ball.z, ball.scale, ball.scale, ball.scale, ball.spin);
+      }
+    }
+    balls.instanceMatrix.needsUpdate = true;
+
+    const thick = 1 + now.delivery * 0.35;
+    corners.forEach(({ x, z }, i) => {
+      place(rings, i, x, height + 0.04, z, thick + state.arrival[i] * 0.55, thick + state.arrival[i] * 0.3);
+    });
+    for (let i = 0; i < RINGS - 4; i += 1) {
+      const response = state.responses[i];
+      if (!response || response.progress < 0) {
+        place(rings, i + 4, 0, 0, 0, 0);
+      } else {
+        const p = response.progress;
+        const corner = corners[response.post];
+        const climb = p * p * (3 - 2 * p);
+        place(rings, i + 4, corner.x, MathUtils.lerp(THICKNESS + 0.05, height + 0.04, climb), corner.z, thick * Math.min(1, p * 8));
+      }
+    }
+    rings.instanceMatrix.needsUpdate = true;
+
+    now.bars.forEach((value, i) => place(bars, i, -0.92 + i * 0.333, THICKNESS + 0.07, -0.22, 1, 0.04 + value * 0.46, 1));
+    bars.instanceMatrix.needsUpdate = true;
+
+    drumSpots.forEach(({ x, z }, i) => {
+      const hit = state.stored[i] ?? 0;
+      place(drums, i, x, THICKNESS + 0.07 - hit * 0.02, z, 1 + hit * 0.1, 1 - hit * 0.25, 1 + hit * 0.1);
+      drums.setColorAt(i, color.copy(ceramic).lerp(cobalt, Math.min(1, hit * 1.2)));
+    });
+    drums.instanceMatrix.needsUpdate = true;
+    drums.instanceColor.needsUpdate = true;
+
+    button.scale.y = 1 - state.press * 0.6;
+    router.scale.set(1 + state.router * 0.3, 1, 1 + state.router * 0.3);
+    material.router.color.copy(cobalt).lerp(color.set(theme.pale), state.router);
+  };
+
+  const drift = () => {
+    sky.quaternion.copy(camera.quaternion);
+    const unit = Math.min(view.width, view.height) * 0.125;
+    icons.forEach((icon) => {
+      const { mesh, spot, depth, index } = icon;
+      mesh.visible = icon.shown > 0.01;
+      if (!mesh.visible) return;
+      const phase = time * 0.7 + index * 1.9;
+      mesh.position.set(
+        spot[0] * view.width - now.yaw * depth * 0.9,
+        spot[1] * view.height + Math.sin(phase) * 0.07 + now.tilt * depth * 1.4 + now.scroll * depth * 1.15,
+        depth * 0.35,
+      );
+      mesh.rotation.set(
+        Math.sin(phase * 0.8) * 0.16 + now.tilt * 1.6 + (icon.glyph === 'database' ? 0.45 : 0),
+        icon.turn + Math.cos(phase * 0.6) * 0.28 + now.yaw * 1.4,
+        Math.sin(phase * 0.5) * 0.07,
+      );
+      mesh.scale.setScalar(unit * icon.size * icon.shown);
+    });
   };
 
   const paint = () => {
-    dimColor.set(theme.dim);
     const base = { data: theme.cobalt, api: theme.ceramic, interface: theme.glass };
     LAYERS.forEach((id) => {
-      material[id].color.copy(scratch.set(base[id])).lerp(dimColor, now.dim[id] * 0.72);
+      material[id].color.set(base[id]).lerp(dimColor, now.dim[id] * 0.72);
     });
-    material.post.color.set('#c3cad8').lerp(scratch.set(theme.cobalt), now.delivery);
+    material.post.color.set('#c3cad8').lerp(cobalt, now.delivery);
     material.post.metalness = 0.9 - now.delivery * 0.6;
   };
 
@@ -286,34 +420,92 @@ export const createStack = ({ reducedMotion }) => {
       const { top, height } = stage.getBoundingClientRect();
       const leaving = MathUtils.clamp(-top / height, 0, 1);
       const entering = MathUtils.smoothstep((window.innerHeight - top) / height, 0.25, 0.95);
-      if (mode === 'hero') goal.open = REST.hero + leaving * 0.9;
-      if (mode === 'about') goal.open = MathUtils.lerp(0.1, REST.about, entering);
+      if (mode === 'hero') goal.open = REST.hero + leaving * 0.75;
+      if (mode === 'about') goal.open = MathUtils.lerp(0.16, REST.about, entering);
       if (mode === 'contact') goal.open = MathUtils.lerp(0.9, REST.contact, entering);
+      // Icons sit at their resting spot at the top of the page and when centred.
+      scroll = mode === 'hero' ? leaving : MathUtils.clamp((window.innerHeight / 2 - (top + height / 2)) / height, -1, 1);
     }
     now.open = ease(now.open, goal.open, 3.2);
-    now.yaw = ease(now.yaw, pointer.x * 0.22, 4);
-    now.tilt = ease(now.tilt, pointer.y * 0.09, 4);
+    now.scroll = ease(now.scroll, scroll, 7);
+    now.yaw = ease(now.yaw, pointer.x * 0.24, 4);
+    now.tilt = ease(now.tilt, pointer.y * 0.1, 4);
     now.delivery = ease(now.delivery, active === 'delivery' ? 1 : 0, 5);
     LAYERS.forEach((id) => {
       now.lift[id] = ease(now.lift[id], active === id ? 1 : 0, 5);
       now.dim[id] = ease(now.dim[id], active && active !== id ? 1 : 0, 5);
     });
-    const sway = reducedMotion ? 0 : Math.sin(time * 0.32) * 0.16;
+    icons.forEach((icon) => {
+      icon.shown = ease(icon.shown, (mode === 'about' ? icon.layer === active : icon.home) ? 1 : 0, 5);
+    });
+    now.bars = now.bars.map((value, i) => ease(value, journey.state.chart[i], 6));
+
+    const height = layout();
+    if (!reducedMotion) {
+      journey.step(delta, [
+        layers.api.position.y + BALL_Y - (layers.data.position.y + DRUM_TOP + BALL),
+        layers.interface.position.y - layers.api.position.y,
+      ]);
+    }
+    const sway = reducedMotion ? 0 : Math.sin(time * 0.35) * 0.14;
     rig.rotation.set(now.tilt, Math.PI / 4 + sway + now.yaw, 0);
-    layout();
+    draw(height);
+    drift();
     paint();
-    camera.position.copy(direction).multiplyScalar(distance);
-    camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   };
 
+  /* ---------- quality ---------- */
+  let level = 0;
+  let sampled = 0;
+  let spent = 0;
+  const resize = () => {
+    if (!stage) return;
+    const { clientWidth: width, clientHeight: height } = stage;
+    if (!width || !height) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, QUALITY[level].pixels));
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    // Fit the object's silhouette for this mode on both axes.
+    const half = mode === 'about' ? { x: 2.6, y: 2.75 } : { x: 2.75, y: 2.5 };
+    const tan = Math.tan(MathUtils.degToRad(camera.fov / 2));
+    distance = Math.max(half.y / tan, half.x / (tan * camera.aspect)) + 1.2;
+    camera.position.copy(direction).multiplyScalar(distance);
+    camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
+    view.height = tan * distance;
+    view.width = view.height * camera.aspect;
+    if (canvas.dataset.ready) update(0);
+  };
+  const setLevel = (next) => {
+    level = next;
+    key.castShadow = QUALITY[level].shadows;
+    canvas.dataset.quality = String(level);
+    resize();
+  };
+  /** Steps quality down when a run of frames averages under about 45 fps. */
+  const watch = (elapsed) => {
+    if (elapsed > 250 || level === QUALITY.length - 1 || canvas.dataset.lock) return;
+    sampled += 1;
+    // The first frames compile shaders, so they say nothing about speed.
+    if (sampled > 20) spent += elapsed;
+    if (sampled < 65) return;
+    const average = spent / (sampled - 20);
+    sampled = 20;
+    spent = 0;
+    if (average > 22) setLevel(level + 1);
+  };
+
+  /* ---------- loop ---------- */
   const tick = (stamp) => {
-    const delta = Math.min((stamp - last) / 1000, 0.05);
+    frame = requestAnimationFrame(tick);
+    const elapsed = stamp - last;
     last = stamp;
+    const delta = Math.min(Math.max(elapsed, 0) / 1000, 0.05);
     time += delta;
     update(delta);
+    watch(elapsed);
     canvas.dataset.ready = 'true';
-    frame = requestAnimationFrame(tick);
   };
 
   const start = () => {
@@ -336,22 +528,12 @@ export const createStack = ({ reducedMotion }) => {
     if (reducedMotion && stage) update(0);
   };
 
-  const resize = () => {
-    if (!stage) return;
-    const { clientWidth: width, clientHeight: height } = stage;
-    if (!width || !height) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, width < 640 ? 1.5 : 1.75));
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    // Fit the object's silhouette for this mode on both axes.
-    const half = mode === 'about' ? { x: 2.5, y: 2.65 } : { x: 2.65, y: 2.3 };
-    const tan = Math.tan(MathUtils.degToRad(camera.fov / 2));
-    distance = Math.max(half.y / tan, half.x / (tan * camera.aspect)) + 1.2;
-    camera.updateProjectionMatrix();
-    if (canvas.dataset.ready) update(0);
-  };
-
   const observer = new ResizeObserver(resize);
+
+  if (reducedMotion) {
+    // Freeze the run mid-flow so the still frame shows every step.
+    for (let i = 0; i < 330; i += 1) journey.step(1 / 60, [0.45, 0.88]);
+  }
 
   /* ---------- interaction ---------- */
   if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
@@ -370,19 +552,20 @@ export const createStack = ({ reducedMotion }) => {
   const cursor = new Vector2();
   let onPick = null;
   const pick = (event) => {
-    if (mode !== 'about') return null;
     const rect = canvas.getBoundingClientRect();
     cursor.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
     raycaster.setFromCamera(cursor, camera);
-    const hit = raycaster.intersectObjects(LAYERS.map((id) => layers[id].children[0]), false)[0];
-    return hit?.object.userData.layer ?? null;
+    return raycaster.intersectObjects(slabs, false)[0]?.object.userData.layer ?? null;
   };
+  // In skills a click opens that layer; elsewhere it sends another request.
   canvas.addEventListener('click', (event) => {
     const layer = pick(event);
-    if (layer) onPick?.(layer);
+    if (!layer) return;
+    if (mode === 'about') onPick?.(layer);
+    else if (!reducedMotion) journey.launch();
   });
   canvas.addEventListener('pointermove', (event) => {
-    canvas.style.cursor = pick(event) ? 'pointer' : '';
+    canvas.style.cursor = pick(event) && (mode === 'about' || !reducedMotion) ? 'pointer' : '';
   });
 
   return {
@@ -392,7 +575,7 @@ export const createStack = ({ reducedMotion }) => {
       stage = element;
       mode = nextMode;
       goal.open = REST[mode];
-      if (canvas.dataset.ready) now.open = { hero: REST.hero, about: 0.1, contact: 0.9 }[mode];
+      if (canvas.dataset.ready) now.open = { hero: REST.hero, about: 0.16, contact: 0.9 }[mode];
       if (mode !== 'about') active = null;
       element.appendChild(canvas);
       observer.observe(element);
@@ -408,16 +591,22 @@ export const createStack = ({ reducedMotion }) => {
     },
     setTheme(name) {
       theme = THEMES[name] ?? THEMES.light;
+      cobalt.set(theme.cobalt);
+      ceramic.set(theme.ceramic);
+      dimColor.set(theme.dim);
       scene.environmentIntensity = theme.env;
       key.intensity = theme.key;
+      ground.material.color.set(theme.ground);
       ground.material.opacity = theme.shadow;
-      material.ceramic.color.set(theme.ceramic);
-      material.accent.color.set(theme.cobalt);
-      material.collar.color.set(theme.cobalt);
+      material.ceramic.color.copy(ceramic);
+      material.accent.color.copy(cobalt);
+      ['rail', 'strong', 'pale', 'ink'].forEach((token) => material[token].color.set(theme[token]));
       refresh();
     },
     setOnPick(handler) {
       onPick = handler;
     },
+    /** Draw calls and triangles in the last frame, for profiling. */
+    stats: () => ({ ...renderer.info.render, level }),
   };
 };

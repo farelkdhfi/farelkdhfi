@@ -10,7 +10,7 @@ const Hero = () => {
       <div className="shell relative flex flex-col lg:min-h-svh lg:justify-center lg:pb-16 lg:pt-24">
         <StackStage
           mode="hero"
-          className="-mx-5 -mb-7 mt-14 h-[46svh] min-h-80 lg:absolute lg:inset-y-0 lg:-right-10 lg:left-[48%] lg:mx-0 lg:my-0 lg:h-auto 2xl:-right-24"
+          className="-mx-5 -mb-7 mt-14 h-[46svh] min-h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[48%] lg:mx-0 lg:my-0 lg:h-auto 2xl:-right-24"
         />
 
         <div className="relative pb-20 lg:pointer-events-none lg:w-[47%] lg:pb-0">
