@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
 import { ui } from '../data/content';
 import { usePreferences } from '../preferences/context';
 
@@ -10,18 +9,24 @@ const links = [
   { label: ui.nav.contact, href: '#contact' },
 ];
 
-const iconButton = 'grid size-11 place-items-center rounded-full transition-colors hover:bg-ink/8';
+const BAR = 32; // Half the bar's height: the line that decides its tone.
 
 const Navbar = () => {
-  const { lang, setLang, theme, toggleTheme, t } = usePreferences();
+  const { lang, setLang, t } = usePreferences();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [tone, setTone] = useState('dark');
 
+  // Take the tone of whichever section is passing under the bar.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const under = entries.find((entry) => entry.isIntersecting);
+        if (under) setTone(under.target.dataset.tone);
+      },
+      { rootMargin: `-${BAR}px 0px -${window.innerHeight - BAR - 1}px 0px` },
+    );
+    document.querySelectorAll('main > [data-tone], footer[data-tone]').forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -32,11 +37,7 @@ const Navbar = () => {
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled || open ? 'border-line bg-ground/85 backdrop-blur-xl' : 'border-transparent'
-      }`}
-    >
+    <header data-tone={open ? 'dark' : tone} className="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-ink focus:px-4 focus:py-2 focus:text-ground"
@@ -44,13 +45,13 @@ const Navbar = () => {
         {t(ui.nav.skip)}
       </a>
 
-      <nav className="shell flex h-16 items-center justify-between">
-        <a href="#" className="text-xl font-semibold tracking-tight" onClick={() => setOpen(false)}>
-          Farel
+      <nav className="shell flex h-16 items-center justify-between gap-6">
+        <a href="#" className="text-lg font-medium tracking-tight" onClick={() => setOpen(false)}>
+          Setia Farel Kadhafi
         </a>
 
-        <div className="flex items-center gap-1">
-          <div className="mr-5 hidden items-center gap-7 md:flex">
+        <div className="flex items-center gap-5 md:gap-10">
+          <div className="hidden items-center gap-8 md:flex">
             {links.map((link) => (
               <a key={link.href} href={link.href} className="text-base text-muted transition-colors hover:text-ink">
                 {t(link.label)}
@@ -58,7 +59,7 @@ const Navbar = () => {
             ))}
           </div>
 
-          <div role="group" aria-label={t(ui.nav.language)} className="flex rounded-full border border-line p-0.5">
+          <div role="group" aria-label={t(ui.nav.language)} className="flex">
             {['en', 'id'].map((code) => (
               <button
                 key={code}
@@ -67,8 +68,8 @@ const Navbar = () => {
                 aria-label={code === 'en' ? 'English' : 'Bahasa Indonesia'}
                 aria-pressed={lang === code}
                 onClick={() => setLang(code)}
-                className={`h-9 min-w-10 rounded-full px-2.5 text-sm font-medium transition-colors ${
-                  lang === code ? 'bg-ink text-ground' : 'text-muted hover:text-ink'
+                className={`h-11 px-2 text-base transition-colors ${
+                  lang === code ? 'text-ink underline decoration-1 underline-offset-[6px]' : 'text-muted hover:text-ink'
                 }`}
               >
                 {code.toUpperCase()}
@@ -78,34 +79,30 @@ const Navbar = () => {
 
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label={t(theme === 'dark' ? ui.nav.toLight : ui.nav.toDark)}
-            className={iconButton}
-          >
-            {theme === 'dark' ? <Sun size={19} strokeWidth={1.7} /> : <Moon size={19} strokeWidth={1.7} />}
-          </button>
-
-          <button
-            type="button"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={t(open ? ui.nav.closeMenu : ui.nav.openMenu)}
-            className={`${iconButton} -mr-2.5 md:hidden`}
+            className="relative -mr-2.5 size-11 md:hidden"
           >
-            {open ? <X size={21} strokeWidth={1.7} /> : <Menu size={21} strokeWidth={1.7} />}
+            {[open ? 'rotate-45' : '-translate-y-[4px]', open ? '-rotate-45' : 'translate-y-[4px]'].map((move) => (
+              <span
+                key={move}
+                className={`absolute left-2.5 right-2.5 top-1/2 h-[1.5px] bg-current transition-transform duration-300 ${move}`}
+              />
+            ))}
           </button>
         </div>
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="shell pb-6 md:hidden">
+        <div id="mobile-menu" className="shell flex h-[calc(100svh-4rem)] flex-col justify-end pb-10 md:hidden">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="block border-t border-line py-4 text-2xl font-medium tracking-tight"
+              className="border-t border-line py-4 text-5xl tracking-[-0.045em]"
             >
               {t(link.label)}
             </a>

@@ -1,34 +1,29 @@
 import { useEffect, useState } from 'react';
-import { Plus } from 'lucide-react';
+import { setStageLayer } from '../liquid/stage';
 import { skillLayers, ui } from '../data/content';
 import { usePreferences } from '../preferences/context';
-import { setStageLayer, setStagePick } from '../three/stage';
-import StackStage from './StackStage';
+import LiquidStage from './LiquidStage';
 
 const Skills = () => {
   const { t } = usePreferences();
   const [active, setActive] = useState(skillLayers[0].id);
 
   useEffect(() => setStageLayer(active), [active]);
-  useEffect(() => {
-    setStagePick(setActive);
-    return () => setStagePick(null);
-  }, []);
 
   return (
-    <section id="skills" className="border-t border-line py-24 sm:py-32">
-      <div className="shell grid gap-x-16 lg:grid-cols-2">
+    <section id="skills" data-tone="dark" className="py-28 sm:py-40">
+      <div className="shell grid grid-cols-1 gap-x-16 lg:grid-cols-2">
         <div className="lg:col-start-2 lg:row-start-1">
           <h2 className="section-title">{t(ui.skills.title)}</h2>
-          <p className="mt-5 max-w-lg text-lg text-muted">{t(ui.skills.intro)}</p>
+          <p className="mt-6 max-w-md text-lg text-muted">{t(ui.skills.intro)}</p>
         </div>
 
-        <StackStage
+        <LiquidStage
           mode="about"
-          className="my-6 h-[24rem] sm:h-[30rem] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:-ml-10 lg:my-0 lg:h-[44rem]"
+          className="my-8 h-[23rem] sm:h-[30rem] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:my-0 lg:h-[46rem]"
         />
 
-        <div className="border-b border-line lg:col-start-2 lg:mt-12 lg:min-h-[31rem] lg:border-b-0">
+        <div className="border-b border-line lg:col-start-2 lg:mt-16 lg:min-h-[32rem] lg:border-b-0">
           {skillLayers.map((layer) => {
             const open = active === layer.id;
             return (
@@ -40,17 +35,11 @@ const Skills = () => {
                     aria-expanded={open}
                     aria-controls={`panel-${layer.id}`}
                     onClick={() => setActive(open ? null : layer.id)}
-                    className={`flex w-full items-center justify-between gap-6 py-5 text-left text-2xl font-medium tracking-tight transition-colors ${
-                      open ? 'text-accent' : 'hover:text-accent'
+                    className={`w-full py-5 text-left text-3xl tracking-[-0.04em] transition-colors duration-300 sm:text-4xl ${
+                      open ? 'text-ink' : 'text-muted hover:text-ink'
                     }`}
                   >
                     {t(layer.title)}
-                    <Plus
-                      size={22}
-                      strokeWidth={1.6}
-                      aria-hidden="true"
-                      className={`shrink-0 transition-transform duration-300 ${open ? 'rotate-45' : ''}`}
-                    />
                   </button>
                 </h3>
                 <div
@@ -62,7 +51,7 @@ const Skills = () => {
                 >
                   <div>
                     <p className="max-w-lg text-muted">{t(layer.text)}</p>
-                    <ul className="flex flex-wrap gap-x-5 gap-y-1.5 pb-7 pt-4 font-medium">
+                    <ul className="flex flex-wrap gap-x-6 gap-y-1.5 pb-8 pt-5 text-lg">
                       {layer.skills.map((skill) => (
                         <li key={skill}>{skill}</li>
                       ))}

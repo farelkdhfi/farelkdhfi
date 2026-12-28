@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#000000" />
     <meta name="description" content="Setia Farel Kadhafi is a full stack developer and co-founder of Skripsimu, building web products with Next.js, TypeScript, Node.js, and PostgreSQL." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Setia Farel Kadhafi, Full Stack Developer" />
@@ -17,19 +17,15 @@
     <link rel="canonical" href="https://farelkdhfi.vercel.app/" />
     <title>Setia Farel Kadhafi, Full Stack Developer</title>
     <script>
-      // Resolve language and theme before first paint so neither one flashes.
+      // Resolve the language before first paint so it doesn't flash.
       (function () {
-        var root = document.documentElement;
         var read = function (key) {
           try { return localStorage.getItem(key); } catch (e) { return null; }
         };
         var asked = new URLSearchParams(location.search).get('lang');
         var lang = asked === 'id' || asked === 'en' ? asked : read('lang');
         if (lang !== 'id' && lang !== 'en') lang = /^id\b/i.test(navigator.language || '') ? 'id' : 'en';
-        var theme = read('theme');
-        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        root.lang = lang;
-        root.dataset.theme = theme;
+        document.documentElement.lang = lang;
       })();
     </script>
   </head>

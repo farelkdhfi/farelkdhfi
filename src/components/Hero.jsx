@@ -1,31 +1,27 @@
 import { email, ui } from '../data/content';
 import { usePreferences } from '../preferences/context';
-import StackStage from './StackStage';
+import LiquidStage from './LiquidStage';
 
 const Hero = () => {
   const { t } = usePreferences();
 
   return (
-    <section className="relative lg:min-h-svh">
-      <div className="shell relative flex flex-col lg:min-h-svh lg:justify-center lg:pb-16 lg:pt-24">
-        <StackStage
-          mode="hero"
-          className="-mx-5 -mb-7 mt-14 h-[46svh] min-h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[48%] lg:mx-0 lg:my-0 lg:h-auto 2xl:-right-24"
-        />
+    <section data-tone="dark" className="flex min-h-svh flex-col">
+      <LiquidStage mode="hero" className="min-h-72 flex-1" />
 
-        <div className="relative pb-20 lg:pointer-events-none lg:w-[47%] lg:pb-0">
-          <h1 className="text-[clamp(2.6rem,4.9vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.042em]">
-            {t(ui.hero.title)}
-          </h1>
-          <p className="mt-7 max-w-[31rem] text-lg leading-relaxed text-muted">{t(ui.hero.intro)}</p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4 lg:pointer-events-auto">
+      <div className="shell pb-10 pt-2 lg:pb-14">
+        <h1 className="display max-w-[19em]">{t(ui.hero.title)}</h1>
+
+        <div className="mt-8 flex flex-col justify-between gap-8 lg:mt-12 lg:flex-row lg:items-end">
+          <p className="max-w-[36rem] text-lg leading-relaxed text-muted">{t(ui.hero.intro)}</p>
+          <div className="flex shrink-0 flex-wrap items-center gap-x-8 gap-y-4">
             <a
               href="#work"
-              className="rounded-full bg-ink px-7 py-3.5 font-medium text-ground transition-colors hover:bg-accent"
+              className="rounded-full bg-ink px-8 py-4 font-medium text-ground transition-colors hover:bg-[#cfcfcf]"
             >
               {t(ui.hero.work)}
             </a>
-            <a href={`mailto:${email}`} className="text-link py-2 font-medium">
+            <a href={`mailto:${email}`} className="text-link">
               {t(ui.hero.contact)}
             </a>
           </div>

@@ -44,8 +44,6 @@ export const ui = {
     contact: { en: 'Contact', id: 'Kontak' },
     openMenu: { en: 'Open menu', id: 'Buka menu' },
     closeMenu: { en: 'Close menu', id: 'Tutup menu' },
-    toDark: { en: 'Switch to dark theme', id: 'Ganti ke tema gelap' },
-    toLight: { en: 'Switch to light theme', id: 'Ganti ke tema terang' },
     language: { en: 'Language', id: 'Bahasa' },
   },
   hero: {
@@ -74,10 +72,10 @@ export const ui = {
     moreTitle: { en: 'More projects', id: 'Proyek lainnya' },
   },
   skills: {
-    title: { en: 'What I work with, layer by layer', id: 'Yang saya kuasai, lapis demi lapis' },
+    title: { en: 'What I work with', id: 'Yang saya kuasai' },
     intro: {
-      en: 'Open a layer to see the tools I use there and where I’ve used them.',
-      id: 'Buka satu lapisan untuk melihat alat yang saya pakai dan contoh penerapannya.',
+      en: 'Open an area to see the tools I use there and where I’ve used them.',
+      id: 'Buka satu bidang untuk melihat alat yang saya pakai dan contoh penerapannya.',
     },
   },
   experience: {
@@ -322,7 +320,7 @@ export const moreProjects = [
   },
 ];
 
-/** Ids match the plates and posts in src/three/stack.js. */
+/** Ids match the liquid's forms in src/liquid/liquid.js. */
 export const skillLayers = [
   {
     id: 'interface',
@@ -355,8 +353,8 @@ export const skillLayers = [
     id: 'delivery',
     title: { en: 'Testing and delivery', id: 'Pengujian dan rilis' },
     text: {
-      en: 'What holds the layers together: unit to end-to-end tests, CI, containers, and error monitoring.',
-      id: 'Yang menyatukan semua lapisan: tes dari unit hingga end-to-end, CI, container, dan pemantauan error.',
+      en: 'What keeps it all together: unit to end-to-end tests, CI, containers, and error monitoring.',
+      id: 'Yang menjaga semuanya tetap utuh: tes dari unit hingga end-to-end, CI, container, dan pemantauan error.',
     },
     skills: ['Vitest', 'Playwright', 'GitHub Actions', 'Docker', 'Sentry', 'Vercel'],
   },
