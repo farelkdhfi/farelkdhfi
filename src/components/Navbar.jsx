@@ -18,14 +18,18 @@ const Navbar = () => {
 
   // Take the tone of whichever section is passing under the bar.
   useEffect(() => {
+    const sections = [...document.querySelectorAll('main > [data-tone], footer[data-tone]')];
+    const under = new Set();
     const observer = new IntersectionObserver(
       (entries) => {
-        const under = entries.find((entry) => entry.isIntersecting);
-        if (under) setTone(under.target.dataset.tone);
+        entries.forEach(({ target, isIntersecting }) => (isIntersecting ? under.add(target) : under.delete(target)));
+        // Sections overlap at their curved edge; the later one is on top.
+        const front = sections.filter((section) => under.has(section)).at(-1);
+        if (front) setTone(front.dataset.tone);
       },
       { rootMargin: `-${BAR}px 0px -${window.innerHeight - BAR - 1}px 0px` },
     );
-    document.querySelectorAll('main > [data-tone], footer[data-tone]').forEach((section) => observer.observe(section));
+    sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
