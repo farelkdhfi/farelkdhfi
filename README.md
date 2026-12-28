@@ -13,7 +13,7 @@ Full Stack Developer focused on building end-to-end products with Next.js, React
 
 Commercial SaaS for academic document formatting, presentation generation, and AI-powered thesis-defense preparation.
 
-- Launched a product with **600+ users across 170+ campuses, 4.3/5 from 490+ ratings, and 16 paid orders** (December 2026).
+- Launched a product with **600+ users across 170+ campuses, 4.3/5 from 490+ ratings, and 59 paid orders** (December 2026).
 - Architected a privacy-first DOCX formatter using Office Open XML, Web Workers, and browser-side processing.
 - Built resumable order flows with IndexedDB, document-fingerprint-based trial controls, tiered partner pricing, and Midtrans payment integration with webhook signature verification.
 - Developed administrative analytics and unit tests for core formatting logic.
@@ -73,7 +73,7 @@ AI-powered skin analysis platform with a React frontend, Express API gateway, an
 | DevOps & tools | CI/CD, GitHub Actions, Docker, Git, Vercel, Sentry, Figma |
 | AI & integrations | AI tool calling, Groq, OpenRouter, Gemini, MediaPipe, TensorFlow/Keras, MobileNetV2, Midtrans, Mayar.id, Web Workers, IndexedDB |
 
-Currently expanding my practical experience with NestJS and independent PostgreSQL-backed services.
+Currently expanding my practical experience with independent PostgreSQL-backed services.
 
 ## Education & achievements
 

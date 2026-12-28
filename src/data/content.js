@@ -121,7 +121,7 @@ export const featuredProjects = [
       { value: '600+', label: { en: 'users', id: 'pengguna' } },
       { value: '170+', label: { en: 'campuses', id: 'kampus' } },
       { value: { en: '4.3/5', id: '4,3/5' }, label: { en: 'from 490+ ratings', id: 'dari 490+ penilaian' } },
-      { value: '16', label: { en: 'paid orders', id: 'pesanan berbayar' } },
+      { value: '59', label: { en: 'paid orders', id: 'pesanan berbayar' } },
     ],
     tech: ['Next.js', 'TypeScript', 'Web Workers', 'IndexedDB', 'PostgreSQL', 'Prisma', 'Midtrans', 'Vitest'],
     image: skripsimu,
@@ -335,8 +335,8 @@ export const skillLayers = [
     id: 'api',
     title: { en: 'API and integrations', id: 'API dan integrasi' },
     text: {
-      en: 'Endpoints, payments, and AI services, including Magessa’s 80+ endpoints and DUONEAR’s tool-calling assistant. I’m currently learning NestJS.',
-      id: 'Endpoint, pembayaran, dan layanan AI, termasuk 80+ endpoint di Magessa dan asisten tool-calling di DUONEAR. Saat ini saya sedang mempelajari NestJS.',
+      en: 'Endpoints, payments, and AI services, including Magessa’s 80+ endpoints and DUONEAR’s tool-calling assistant.',
+      id: 'Endpoint, pembayaran, dan layanan AI, termasuk 80+ endpoint di Magessa dan asisten tool-calling di DUONEAR.',
     },
     skills: ['Node.js', 'Express.js', 'FastAPI', 'JWT', 'Midtrans', 'Mayar.id', 'Groq', 'OpenRouter'],
   },
@@ -368,13 +368,13 @@ export const jobs = [
     place: 'Indonesia',
     points: {
       en: [
-        'Launched a commercial SaaS with 600+ users across 170+ campuses, rated 4.3/5 from 490+ ratings, with 16 paid orders as of December 2026.',
+        'Launched a commercial SaaS with 600+ users across 170+ campuses, rated 4.3/5 from 490+ ratings, with 59 paid orders as of December 2026.',
         'Designed the in-browser DOCX formatting engine and AI-powered thesis defense practice.',
         'Built resumable orders, trial controls, verified payment webhooks, partner pricing, and admin analytics.',
         'Wrote automated tests for the core formatting logic.',
       ],
       id: [
-        'Meluncurkan SaaS komersial dengan 600+ pengguna di 170+ kampus, rating 4,3/5 dari 490+ penilaian, dan 16 pesanan berbayar per Desember 2026.',
+        'Meluncurkan SaaS komersial dengan 600+ pengguna di 170+ kampus, rating 4,3/5 dari 490+ penilaian, dan 59 pesanan berbayar per Desember 2026.',
         'Merancang mesin pemformat DOCX di browser dan latihan sidang skripsi berbasis AI.',
         'Membangun pesanan yang bisa dilanjutkan, pembatasan uji coba, webhook pembayaran terverifikasi, harga mitra, dan analitik admin.',
         'Menulis tes otomatis untuk logika inti pemformatan.',
