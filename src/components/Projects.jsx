@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { featuredProjects, moreProjects, ui } from '../data/content';
 import { usePreferences } from '../preferences/context';
+import LiquidStage from './LiquidStage';
 
 const external = { target: '_blank', rel: 'noreferrer' };
 
@@ -35,7 +36,7 @@ const Shot = ({ project }) => {
         alt=""
         loading="lazy"
         decoding="async"
-        className="shot size-full border border-line object-cover object-top"
+        className="size-full border border-line object-cover object-top"
       />
     </a>
   );
@@ -170,7 +171,7 @@ const MoreProjects = () => {
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className={`absolute inset-0 size-full object-cover object-top grayscale transition-opacity duration-500 ${
+                className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-500 ${
                   index === current ? 'opacity-100' : 'opacity-0'
                 }`}
               />
@@ -187,14 +188,17 @@ const Projects = () => {
   const [lead, second, ...rest] = featuredProjects;
 
   return (
-    <section id="work" data-tone="light" className="py-28 sm:py-40">
+    <section id="work" data-tone="light" className="pb-28 pt-28 sm:pb-40 sm:pt-32">
       <div className="shell">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <h2 className="section-title">{t(ui.work.title)}</h2>
-          <p className="max-w-md text-lg text-muted">{t(ui.work.intro)}</p>
+        <div className="grid grid-cols-1 items-end gap-x-10 lg:grid-cols-[1fr_1.5fr]">
+          <div className="lg:pb-6">
+            <h2 className="section-title">{t(ui.work.title)}</h2>
+            <p className="mt-6 max-w-md text-lg text-muted">{t(ui.work.intro)}</p>
+          </div>
+          <LiquidStage mode="work" className="mt-6 h-72 sm:h-96 lg:-mr-10 lg:mt-0 lg:h-[28rem]" />
         </div>
 
-        <div className="mt-14 space-y-28 sm:mt-20 sm:space-y-40">
+        <div className="mt-8 space-y-28 sm:mt-14 sm:space-y-40">
           <LeadProject project={lead} />
           <LeadProject project={second} />
           <div className="grid grid-cols-1 gap-x-10 gap-y-28 lg:grid-cols-2">

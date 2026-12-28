@@ -1,6 +1,7 @@
 import portrait from '../assets/me2.jpg';
 import { award, education, jobs, ui } from '../data/content';
 import { usePreferences } from '../preferences/context';
+import LiquidStage from './LiquidStage';
 
 const Experience = () => {
   const { t } = usePreferences();
@@ -15,8 +16,9 @@ const Experience = () => {
             alt={t(ui.experience.portrait)}
             loading="lazy"
             decoding="async"
-            className="size-28 shrink-0 object-cover grayscale sm:size-40 lg:mt-14 lg:size-80"
+            className="size-28 shrink-0 object-cover sm:size-40 lg:mt-14 lg:size-80"
           />
+          <LiquidStage mode="experience" className="h-80 w-full lg:mt-6 lg:h-[34rem] lg:w-80" />
         </div>
 
         <div>

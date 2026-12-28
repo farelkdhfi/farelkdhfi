@@ -1,12 +1,7 @@
 import { DROPS, fragment, vertex } from './shader';
 
 /** Render scale per CSS pixel. Steps down when frames take too long. */
-const QUALITY = [
-  { scale: 1.5, bounce: true },
-  { scale: 1.1, bounce: true },
-  { scale: 0.85, bounce: false },
-  { scale: 0.6, bounce: false },
-];
+const QUALITY = [1.5, 1.1, 0.85, 0.6];
 
 const TAU = Math.PI * 2;
 const clamp = (value, low, high) => Math.min(Math.max(value, low), high);
@@ -35,6 +30,11 @@ const FORMS = {
   delivery: Array.from({ length: DROPS }, (_, i) => [
     Math.cos((i / DROPS) * TAU) * 1.14, Math.sin((i / DROPS) * TAU) * 1.14, 0, 0.36 + 0.04 * Math.sin(i * 2.1),
   ]),
+  // A strand winding around one axis.
+  twist: Array.from({ length: DROPS }, (_, i) => {
+    const t = (i / (DROPS - 1)) * 2 - 1;
+    return [Math.cos(t * 4.4) * 0.66, t * 1.38, Math.sin(t * 4.4) * 0.66, 0.42 - t * t * 0.14];
+  }),
   // Everything gathered in one body.
   rest: [
     [0, 0, 0, 0.98], [0.5, 0.35, 0.2, 0.5], [-0.55, -0.25, 0.25, 0.5], [0.2, -0.6, 0.1, 0.4],
@@ -56,11 +56,13 @@ const pull = (time, reach) => [
   [-2.95 * reach + Math.sin(time * 0.38 + 1) * 0.3, 0.32 + Math.cos(time * 0.55) * 0.24, 0, 0.13],
 ];
 
-export const createLiquid = ({ reducedMotion }) => {
+/** Shared by every canvas on the page, so one slow stage spares the others. */
+let level = 0;
+
+export const createLiquid = ({ stage, mode, tone, reducedMotion }) => {
   const canvas = document.createElement('canvas');
   canvas.className = 'liquid-canvas';
   canvas.setAttribute('aria-hidden', 'true');
-  // Transparent while a resized frame is pending, so the section shows through.
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, powerPreference: 'high-performance' });
   if (!gl) throw new Error('WebGL 2 is unavailable');
 
@@ -79,44 +81,45 @@ export const createLiquid = ({ reducedMotion }) => {
   gl.useProgram(program);
   gl.bindVertexArray(gl.createVertexArray());
   const uniform = Object.fromEntries(
-    ['Resolution', 'Half', 'Time', 'Blend', 'Ripple', 'Bounce', 'Drops'].map((name) => [
+    ['Resolution', 'Half', 'Time', 'Blend', 'Ripple', 'White', 'Drops'].map((name) => [
       name,
       gl.getUniformLocation(program, `u${name}`),
     ]),
   );
 
   /* ---------- state ---------- */
+  const wide = mode === 'hero' || mode === 'work';
+  let visible = false;
   const drops = new Float32Array(DROPS * 4);
   const pointer = { x: 0, y: 0, inside: false };
   const lens = { x: 0, y: 0, size: 0 };
-  let stage = null;
-  let mode = 'hero';
   let active = null;
   let frame = 0;
   let last = 0;
-  let time = 14;
+  // Each stage starts at its own moment, so no two look alike.
+  let time = { hero: 14, work: 41, experience: 7, contact: 22 }[mode] ?? 14;
   let ripple = 0;
   let blend = 5;
   let half = 1.7;
   let aspect = 1;
-  let level = 0;
+  let applied = 0;
 
   const target = () => {
-    if (mode === 'hero') {
+    if (wide) {
       const reach = clamp(aspect * 0.44, 0.42, 1);
       const list = pull(time, reach);
       const scale = mix(0.86, 1, clamp((aspect - 0.8) / 1.2, 0, 1));
       const { top, height } = stage.getBoundingClientRect();
       const leaving = reducedMotion ? 0 : clamp(-top / height, 0, 1);
       // Centre the body in the space below the 64px navigation bar.
-      const lower = (64 / height) * half;
+      const lower = mode === 'hero' ? (64 / height) * half : 0;
       return list
         .map(([x, y, z, r], i) => [x * (1 + leaving * 0.35), y - lower - leaving * (0.3 + (i % 3) * 0.55), z, r * scale])
         // The last drop belongs to the visitor: it follows the pointer.
         .concat([[lens.x, lens.y, 0.35, 0.34 * lens.size * scale]]);
     }
-    const form = FORMS[mode === 'about' ? (active ?? 'rest') : 'rest'];
-    const turn = Math.sin(time * 0.24) * 0.62 + (pointer.x - 0.5) * 0.5;
+    const form = FORMS[{ about: active ?? 'rest', experience: 'twist' }[mode] ?? 'rest'];
+    const turn = (mode === 'experience' ? time * 0.32 : Math.sin(time * 0.24) * 0.62) + (pointer.x - 0.5) * 0.5;
     const lean = Math.sin(time * 0.19) * 0.16 + 0.12;
     let gather = 1;
     if (mode === 'contact' && !reducedMotion) {
@@ -133,7 +136,7 @@ export const createLiquid = ({ reducedMotion }) => {
   };
 
   const render = (delta, snap = false) => {
-    const follow = mode === 'hero' && pointer.inside;
+    const follow = wide && pointer.inside;
     lens.x = damp(lens.x, (pointer.x * 2 - 1) * half * aspect, 3.2, delta);
     lens.y = damp(lens.y, (1 - pointer.y * 2) * half, 3.2, delta);
     lens.size = damp(lens.size, follow ? 1 : 0, 3, delta);
@@ -143,7 +146,7 @@ export const createLiquid = ({ reducedMotion }) => {
     const next = target();
     for (let i = 0; i < DROPS; i += 1) {
       // Drops arrive at slightly different speeds, which reads as viscosity.
-      const speed = mode === 'hero' ? 9 : 2.1 + (i % 4) * 0.55;
+      const speed = wide || mode === 'experience' ? 9 : 2.1 + (i % 4) * 0.55;
       for (let c = 0; c < 4; c += 1) {
         const index = i * 4 + c;
         drops[index] = snap ? next[i][c] : damp(drops[index], next[i][c], speed, delta);
@@ -155,22 +158,24 @@ export const createLiquid = ({ reducedMotion }) => {
     gl.uniform1f(uniform.Time, time);
     gl.uniform1f(uniform.Blend, blend);
     gl.uniform1f(uniform.Ripple, ripple);
-    gl.uniform1i(uniform.Bounce, QUALITY[level].bounce ? 1 : 0);
+    gl.uniform1i(uniform.White, tone === 'dark' ? 1 : 0);
     gl.uniform4fv(uniform.Drops, drops);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
   const resize = () => {
-    if (!stage) return;
     const { clientWidth: width, clientHeight: height } = stage;
     if (!width || !height) return;
-    const scale = Math.min(window.devicePixelRatio, QUALITY[level].scale);
+    applied = level;
+    const scale = Math.min(window.devicePixelRatio, QUALITY[level]);
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     gl.viewport(0, 0, canvas.width, canvas.height);
     aspect = width / height;
     // Half the visible height, in the same units as the drops.
-    half = mode === 'hero' ? Math.max(1.7, 1.8 / aspect) : Math.max(2, 2.05 / aspect);
+    // The strand is tall and narrow, so it can fill a tall, narrow stage.
+    if (mode === 'experience') half = Math.max(2, 1.3 / aspect);
+    else half = wide ? Math.max(1.7, 1.8 / aspect) : Math.max(2, 2.05 / aspect);
     render(0, reducedMotion);
   };
 
@@ -187,15 +192,15 @@ export const createLiquid = ({ reducedMotion }) => {
     sampled = 15;
     spent = 0;
     if (average <= 22) return;
-    level += 1;
-    canvas.dataset.quality = String(level);
-    resize();
+    level = Math.min(applied + 1, QUALITY.length - 1);
   };
 
   const tick = (stamp) => {
     frame = requestAnimationFrame(tick);
     const elapsed = Math.max(stamp - last, 0);
     last = stamp;
+    if (applied !== level) resize();
+    canvas.dataset.quality = String(level);
     const delta = Math.min(elapsed / 1000, 0.05);
     time += delta;
     render(delta);
@@ -204,7 +209,7 @@ export const createLiquid = ({ reducedMotion }) => {
   };
 
   const start = () => {
-    if (frame || !stage || document.hidden) return;
+    if (frame || !visible || document.hidden) return;
     if (reducedMotion) {
       render(0, true);
       canvas.dataset.ready = 'true';
@@ -227,7 +232,6 @@ export const createLiquid = ({ reducedMotion }) => {
     window.addEventListener(
       'pointermove',
       (event) => {
-        if (!stage) return;
         const rect = stage.getBoundingClientRect();
         pointer.x = clamp((event.clientX - rect.left) / rect.width, 0, 1);
         pointer.y = (event.clientY - rect.top) / rect.height;
@@ -241,26 +245,24 @@ export const createLiquid = ({ reducedMotion }) => {
     if (!reducedMotion) ripple = 1;
   });
 
+  stage.appendChild(canvas);
+  observer.observe(stage);
+  resize();
+  render(0, true);
+
   return {
     canvas,
-    attach(element, nextMode) {
-      if (stage === element) return start();
-      if (stage) observer.unobserve(stage);
-      stage = element;
-      mode = nextMode;
-      if (mode !== 'about') active = null;
-      element.appendChild(canvas);
-      observer.observe(element);
-      resize();
-      render(0, true);
+    show() {
+      visible = true;
       start();
     },
-    detach(element) {
-      if (stage === element) stop();
+    hide() {
+      visible = false;
+      stop();
     },
     setActive(layer) {
-      active = mode === 'about' ? layer : null;
-      if (reducedMotion && stage) render(0, true);
+      active = layer;
+      if (reducedMotion) render(0, true);
     },
   };
 };

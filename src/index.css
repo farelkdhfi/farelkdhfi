@@ -111,17 +111,6 @@
       background-position: 100% 100%;
       background-size: 0 1px;
     }
-
-    /* Screenshots keep to the palette until someone looks at one. */
-    .shot {
-      filter: grayscale(1);
-      transition: filter 0.6s;
-    }
-
-    .shot:hover,
-    :focus-visible > .shot {
-      filter: none;
-    }
   }
 
   .liquid-stage {
