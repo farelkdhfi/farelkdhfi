@@ -15,7 +15,7 @@ const Experience = () => {
             alt={t(ui.experience.portrait)}
             loading="lazy"
             decoding="async"
-            className="size-24 shrink-0 rounded-3xl object-cover sm:size-36 lg:mt-12 lg:size-64 lg:rounded-[1.75rem]"
+            className="size-24 shrink-0 rounded-3xl object-cover sm:size-36 lg:mt-12 lg:aspect-[4/5] lg:h-auto lg:max-h-[calc(100svh-16rem)] lg:w-full lg:rounded-[1.75rem]"
           />
         </div>
 
