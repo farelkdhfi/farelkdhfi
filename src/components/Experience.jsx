@@ -1,7 +1,6 @@
 import portrait from '../assets/me2.jpg';
 import { award, education, jobs, ui } from '../data/content';
 import { usePreferences } from '../preferences/context';
-import LiquidStage from './LiquidStage';
 
 const Experience = () => {
   const { t } = usePreferences();
@@ -9,7 +8,7 @@ const Experience = () => {
   return (
     <section id="experience" data-tone="light" className="pt-32 [--foot:8rem] sm:pt-48 sm:[--foot:12rem]">
       <div className="shell grid grid-cols-1 gap-x-16 gap-y-14 lg:grid-cols-[1fr_1.6fr]">
-        <div className="flex flex-wrap items-end justify-between gap-6 lg:block">
+        <div className="flex flex-wrap items-end justify-between gap-6 lg:sticky lg:top-28 lg:block lg:self-start">
           <h2 className="section-title">{t(ui.experience.title)}</h2>
           <img
             src={portrait}
@@ -18,7 +17,6 @@ const Experience = () => {
             decoding="async"
             className="size-24 shrink-0 rounded-3xl object-cover sm:size-36 lg:mt-12 lg:size-64 lg:rounded-[1.75rem]"
           />
-          <LiquidStage mode="experience" className="h-80 w-full lg:mt-6 lg:h-[34rem] lg:w-64" />
         </div>
 
         <div>

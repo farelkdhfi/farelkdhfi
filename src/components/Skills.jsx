@@ -1,29 +1,20 @@
-import { useEffect, useState } from 'react';
-import { setStageLayer } from '../liquid/stage';
+import { useState } from 'react';
 import { skillLayers, ui } from '../data/content';
 import { usePreferences } from '../preferences/context';
-import LiquidStage from './LiquidStage';
 
 const Skills = () => {
   const { t } = usePreferences();
   const [active, setActive] = useState(skillLayers[0].id);
 
-  useEffect(() => setStageLayer(active), [active]);
-
   return (
     <section id="skills" data-tone="dark" className="pt-32 [--foot:8rem] sm:pt-48 sm:[--foot:12rem]">
       <div className="shell grid grid-cols-1 gap-x-16 lg:grid-cols-2">
-        <div className="lg:col-start-2 lg:row-start-1">
+        <div>
           <h2 className="section-title">{t(ui.skills.title)}</h2>
           <p className="mt-5 max-w-sm text-muted">{t(ui.skills.intro)}</p>
         </div>
 
-        <LiquidStage
-          mode="about"
-          className="my-8 h-[23rem] sm:h-[30rem] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:my-0 lg:h-[46rem]"
-        />
-
-        <div className="border-b border-line lg:col-start-2 lg:mt-16 lg:min-h-[32rem] lg:border-b-0">
+        <div className="mt-12 border-b border-line lg:mt-0 lg:min-h-[30rem] lg:border-b-0">
           {skillLayers.map((layer) => {
             const open = active === layer.id;
             return (

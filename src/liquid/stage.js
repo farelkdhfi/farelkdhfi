@@ -4,7 +4,6 @@
  * still image instead.
  */
 const stages = new Map();
-let active = null;
 
 const fail = () => {
   document.documentElement.dataset.liquid = 'still';
@@ -24,7 +23,6 @@ const load = (element, entry) => {
         entry.liquid.canvas.remove();
         fail();
       });
-      if (entry.mode === 'about') entry.liquid.setActive(active);
     })
     .catch(fail);
   return entry.loading;
@@ -58,11 +56,4 @@ export const registerStage = (element, mode) => {
     entry.visible = false;
     entry.liquid?.hide();
   };
-};
-
-export const setStageLayer = (layer) => {
-  active = layer;
-  stages.forEach((entry) => {
-    if (entry.mode === 'about') entry.liquid?.setActive(layer);
-  });
 };

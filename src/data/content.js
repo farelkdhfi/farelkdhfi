@@ -356,7 +356,6 @@ export const moreProjects = [
   },
 ];
 
-/** Ids match the liquid's forms in src/liquid/liquid.js. */
 export const skillLayers = [
   {
     id: 'interface',

@@ -1,6 +1,5 @@
 import { featuredProjects, ui } from '../data/content';
 import { usePreferences } from '../preferences/context';
-import LiquidStage from './LiquidStage';
 import ProjectWheel from './ProjectWheel';
 
 const external = { target: '_blank', rel: 'noreferrer' };
@@ -130,15 +129,10 @@ const Projects = () => {
   return (
     <section id="work" data-tone="light" className="pt-32 [--foot:8rem] sm:pt-40 sm:[--foot:12rem]">
       <div className="shell">
-        <div className="grid grid-cols-1 items-end gap-x-10 lg:grid-cols-[1fr_1.5fr]">
-          <div className="lg:pb-6">
-            <h2 className="section-title">{t(ui.work.title)}</h2>
-            <p className="mt-5 max-w-sm text-muted">{t(ui.work.intro)}</p>
-          </div>
-          <LiquidStage mode="work" className="mt-6 h-72 sm:h-96 lg:-mr-10 lg:mt-0 lg:h-[28rem]" />
-        </div>
+        <h2 className="section-title">{t(ui.work.title)}</h2>
+        <p className="mt-5 max-w-sm text-muted">{t(ui.work.intro)}</p>
 
-        <div className="mt-10 space-y-32 sm:mt-20 sm:space-y-52">
+        <div className="mt-14 space-y-32 sm:mt-20 sm:space-y-52">
           <LeadProject project={lead} />
           <LeadProject project={second} />
           <div className="grid grid-cols-1 gap-x-10 gap-y-32 lg:grid-cols-2">
