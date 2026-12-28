@@ -31,18 +31,18 @@ const Contact = () => {
         </div>
 
         <div className="mt-12 flex flex-col justify-between gap-10 lg:mt-16 lg:flex-row lg:items-end">
-          <p className="max-w-sm text-muted">{t(ui.contact.text)}</p>
+          <p className="max-w-sm text-sm text-muted">{t(ui.contact.text)}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            <a href={`mailto:${email}`} className="text-link break-all text-xl tracking-[-0.025em] sm:text-2xl">
+            <a href={`mailto:${email}`} className="text-link break-all text-lg tracking-[-0.025em] sm:text-xl">
               {email}
             </a>
-            <button type="button" onClick={copy} className="py-2 text-muted transition-colors hover:text-ink">
+            <button type="button" onClick={copy} className="py-2 text-sm text-muted transition-colors hover:text-ink">
               <span aria-live="polite">{t(copied ? ui.contact.copied : ui.contact.copy)}</span>
             </button>
           </div>
         </div>
 
-        <div className="mt-24 flex flex-col gap-4 border-t border-line py-8 text-[0.9375rem] text-muted sm:mt-32 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-24 flex flex-col gap-4 border-t border-line py-8 text-sm text-muted sm:mt-28 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Setia Farel Kadhafi</p>
           <div className="flex flex-wrap gap-x-7 gap-y-2">
             {socials.map((social) => (

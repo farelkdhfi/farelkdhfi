@@ -11,18 +11,18 @@ const nameSize = (lines) => `${Math.min(21, 138 / Math.max(...lines.map((line) =
 const Detail = ({ project, onClose }) => {
   const { t } = usePreferences();
   return (
-    <div key={project.title} className="wheel-text">
+    <div key={project.title} className="wheel-text project-text">
       <div className="flex items-start justify-between gap-6">
-        <h4 className="text-2xl leading-tight tracking-[-0.03em] sm:text-3xl">{project.title}</h4>
-        <button type="button" onClick={onClose} className="-my-2 flex shrink-0 items-center gap-2 py-3 text-[0.9375rem]">
+        <h4 className="project-title">{project.title}</h4>
+        <button type="button" onClick={onClose} className="-my-2 shrink-0 py-2.5">
           <span className="text-link">{t(ui.work.close)}</span>
         </button>
       </div>
       <p className="mt-1 tabular-nums text-muted">{project.year}</p>
-      <p className="mt-4 max-w-xl text-lg leading-normal">{t(project.desc)}</p>
-      <ul className="mt-5 flex flex-wrap gap-2 text-[0.9375rem]">
+      <p className="mt-4 max-w-lg">{t(project.desc)}</p>
+      <ul className="mt-5 flex flex-wrap gap-2">
         {project.tech.map((tech) => (
-          <li key={tech} className="rounded-full border border-line px-4 py-1.5">
+          <li key={tech} className="rounded-full border border-line px-3.5 py-1">
             {tech}
           </li>
         ))}
@@ -101,8 +101,8 @@ const ProjectWheel = () => {
   const isOpen = chosen !== null;
 
   return (
-    <div className="mt-36 sm:mt-56" onKeyDown={onKeyDown}>
-      <h3 className="text-2xl tracking-[-0.03em] sm:text-3xl">{t(ui.work.moreTitle)}</h3>
+    <div className="mt-24 sm:mt-40" onKeyDown={onKeyDown}>
+      <h3 className="text-xl tracking-[-0.03em] sm:text-2xl">{t(ui.work.moreTitle)}</h3>
 
       <div ref={stage} className="wheel mt-10" data-open={isOpen}>
         {/* Clicking the empty parts of the wheel puts the card back. */}
