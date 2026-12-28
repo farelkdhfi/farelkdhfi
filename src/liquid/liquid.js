@@ -174,8 +174,8 @@ export const createLiquid = ({ stage, mode, tone, reducedMotion }) => {
     aspect = width / height;
     // Half the visible height, in the same units as the drops.
     // The strand is tall and narrow, so it can fill a tall, narrow stage.
-    if (mode === 'experience') half = Math.max(2, 1.3 / aspect);
-    else half = wide ? Math.max(1.7, 1.8 / aspect) : Math.max(2, 2.05 / aspect);
+    if (mode === 'experience') half = Math.max(2.1, 1.35 / aspect);
+    else half = wide ? Math.max(2.05, 1.95 / aspect) : Math.max(2.25, 2.2 / aspect);
     render(0, reducedMotion);
   };
 

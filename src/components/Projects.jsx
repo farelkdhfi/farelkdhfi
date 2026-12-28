@@ -11,8 +11,8 @@ const Facts = ({ facts, large = false }) => {
     <dl className={`grid grid-cols-2 gap-x-8 ${large ? 'w-full gap-y-10' : 'gap-y-7'}`}>
       {facts.map((fact) => (
         <div key={fact.label.en} className="flex flex-col-reverse justify-end">
-          <dt className="mt-1 max-w-44 text-[0.9375rem] leading-snug text-muted">{t(fact.label)}</dt>
-          <dd className={`tabular-nums tracking-[-0.045em] ${large ? 'text-5xl leading-none lg:text-7xl' : 'text-4xl leading-none'}`}>
+          <dt className="mt-1.5 max-w-44 text-[0.9375rem] leading-snug text-muted">{t(fact.label)}</dt>
+          <dd className={`tabular-nums tracking-[-0.035em] ${large ? 'text-4xl leading-none lg:text-5xl' : 'text-2xl leading-none'}`}>
             {t(fact.value)}
           </dd>
         </div>
@@ -24,19 +24,19 @@ const Facts = ({ facts, large = false }) => {
 const Shot = ({ project }) => {
   if (!project.image) {
     return (
-      <div className="flex items-center bg-surface px-6 py-12 sm:aspect-video sm:p-12">
+      <div className="frame flex items-center border-transparent bg-surface px-7 py-12 sm:aspect-video sm:p-12">
         <Facts facts={project.facts} large />
       </div>
     );
   }
   return (
-    <a href={project.url} {...external} tabIndex={-1} aria-hidden="true" className="block aspect-video overflow-hidden bg-surface">
+    <a href={project.url} {...external} tabIndex={-1} aria-hidden="true" className="frame block aspect-video bg-surface">
       <img
         src={project.image}
         alt=""
         loading="lazy"
         decoding="async"
-        className="size-full border border-line object-cover object-top"
+        className="size-full object-cover object-top"
       />
     </a>
   );
@@ -64,8 +64,8 @@ const Heading = ({ project }) => {
   const { t } = usePreferences();
   return (
     <div>
-      <h3 className="text-4xl leading-none tracking-[-0.045em] sm:text-5xl">{project.title}</h3>
-      <p className="mt-3 text-muted">
+      <h3 className="text-2xl leading-tight tracking-[-0.03em] sm:text-3xl">{project.title}</h3>
+      <p className="mt-2 text-muted">
         {t(project.role)}, {project.year}
       </p>
     </div>
@@ -75,7 +75,7 @@ const Heading = ({ project }) => {
 const Points = ({ project }) => {
   const { t } = usePreferences();
   return (
-    <ul className="mt-6 text-muted">
+    <ul className="mt-7 text-[0.9375rem] text-muted">
       {t(project.points).map((point) => (
         <li key={point} className="border-t border-line py-3">
           {point}
@@ -90,10 +90,10 @@ const LeadProject = ({ project }) => {
   return (
     <article>
       <Shot project={project} />
-      <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-9 lg:mt-10 lg:grid-cols-[1fr_1.35fr_1fr]">
+      <div className="mt-8 grid grid-cols-1 gap-x-16 gap-y-9 lg:mt-12 lg:grid-cols-[1fr_1.35fr_1fr]">
         <Heading project={project} />
         <div>
-          <p className="text-xl leading-snug tracking-[-0.01em] sm:text-2xl">{t(project.summary)}</p>
+          <p className="text-lg leading-normal sm:text-xl">{t(project.summary)}</p>
           <Points project={project} />
         </div>
         <div className="flex flex-col gap-8">
@@ -113,7 +113,7 @@ const PairedProject = ({ project }) => {
       <Shot project={project} />
       <div className="mt-8">
         <Heading project={project} />
-        <p className="mt-6 text-xl leading-snug tracking-[-0.01em]">{t(project.summary)}</p>
+        <p className="mt-6 text-lg leading-normal">{t(project.summary)}</p>
         <Points project={project} />
         <p className="mb-7 mt-4 text-[0.9375rem] text-muted">{project.tech.join(', ')}</p>
         <Links project={project} />
@@ -127,10 +127,10 @@ const MoreProjects = () => {
   const [current, setCurrent] = useState(0);
 
   return (
-    <div className="mt-32 sm:mt-48">
-      <h3 className="text-4xl leading-none tracking-[-0.045em] sm:text-5xl">{t(ui.work.moreTitle)}</h3>
+    <div className="mt-36 sm:mt-56">
+      <h3 className="text-2xl tracking-[-0.03em] sm:text-3xl">{t(ui.work.moreTitle)}</h3>
 
-      <div className="mt-12 grid grid-cols-1 gap-x-20 lg:grid-cols-[1fr_minmax(0,34rem)]">
+      <div className="mt-12 grid grid-cols-1 gap-x-20 lg:grid-cols-[1fr_minmax(0,30rem)]">
         <ul className="border-b border-line">
           {moreProjects.map((project, index) => (
             <li key={project.title} className="border-t border-line">
@@ -148,14 +148,14 @@ const MoreProjects = () => {
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[4/3] w-24 shrink-0 border border-line object-cover object-top sm:w-32 lg:hidden"
+                  className="aspect-[4/3] w-24 shrink-0 rounded-xl border border-line object-cover object-top sm:w-32 lg:hidden"
                 />
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <span className="text-2xl tracking-[-0.03em]">{project.title}</span>
+                    <span className="text-lg tracking-[-0.02em]">{project.title}</span>
                     <span className="tabular-nums">{project.year}</span>
                   </span>
-                  <span className="mt-1 block max-w-[36rem] text-base leading-normal">{t(project.desc)}</span>
+                  <span className="mt-1 block max-w-[34rem] text-[0.9375rem] leading-normal">{t(project.desc)}</span>
                 </span>
               </a>
             </li>
@@ -163,7 +163,7 @@ const MoreProjects = () => {
         </ul>
 
         <div className="hidden lg:block" aria-hidden="true">
-          <div className="sticky top-28 aspect-video overflow-hidden border border-line bg-surface">
+          <div className="frame sticky top-28 aspect-video bg-surface">
             {moreProjects.map((project, index) => (
               <img
                 key={project.title}
@@ -188,20 +188,20 @@ const Projects = () => {
   const [lead, second, ...rest] = featuredProjects;
 
   return (
-    <section id="work" data-tone="light" className="pb-28 pt-28 sm:pb-40 sm:pt-32">
+    <section id="work" data-tone="light" className="pt-32 [--foot:8rem] sm:pt-40 sm:[--foot:12rem]">
       <div className="shell">
         <div className="grid grid-cols-1 items-end gap-x-10 lg:grid-cols-[1fr_1.5fr]">
           <div className="lg:pb-6">
             <h2 className="section-title">{t(ui.work.title)}</h2>
-            <p className="mt-6 max-w-md text-lg text-muted">{t(ui.work.intro)}</p>
+            <p className="mt-5 max-w-sm text-muted">{t(ui.work.intro)}</p>
           </div>
           <LiquidStage mode="work" className="mt-6 h-72 sm:h-96 lg:-mr-10 lg:mt-0 lg:h-[28rem]" />
         </div>
 
-        <div className="mt-8 space-y-28 sm:mt-14 sm:space-y-40">
+        <div className="mt-10 space-y-32 sm:mt-20 sm:space-y-52">
           <LeadProject project={lead} />
           <LeadProject project={second} />
-          <div className="grid grid-cols-1 gap-x-10 gap-y-28 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-10 gap-y-32 lg:grid-cols-2">
             {rest.map((project) => (
               <PairedProject key={project.title} project={project} />
             ))}

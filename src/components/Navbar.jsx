@@ -40,20 +40,20 @@ const Navbar = () => {
     <header data-tone={open ? 'dark' : tone} className="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-ink focus:px-4 focus:py-2 focus:text-ground"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-ground"
       >
         {t(ui.nav.skip)}
       </a>
 
       <nav className="shell flex h-16 items-center justify-between gap-6">
-        <a href="#" className="text-lg font-medium tracking-tight" onClick={() => setOpen(false)}>
+        <a href="#" className="font-medium tracking-tight" onClick={() => setOpen(false)}>
           Setia Farel Kadhafi
         </a>
 
         <div className="flex items-center gap-5 md:gap-10">
           <div className="hidden items-center gap-8 md:flex">
             {links.map((link) => (
-              <a key={link.href} href={link.href} className="text-base text-muted transition-colors hover:text-ink">
+              <a key={link.href} href={link.href} className="text-[0.9375rem] text-muted transition-colors hover:text-ink">
                 {t(link.label)}
               </a>
             ))}
@@ -68,7 +68,7 @@ const Navbar = () => {
                 aria-label={code === 'en' ? 'English' : 'Bahasa Indonesia'}
                 aria-pressed={lang === code}
                 onClick={() => setLang(code)}
-                className={`h-11 px-2 text-base transition-colors ${
+                className={`h-11 px-2 text-[0.9375rem] transition-colors ${
                   lang === code ? 'text-ink underline decoration-1 underline-offset-[6px]' : 'text-muted hover:text-ink'
                 }`}
               >
@@ -102,7 +102,7 @@ const Navbar = () => {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="border-t border-line py-4 text-5xl tracking-[-0.045em]"
+              className="border-t border-line py-4 text-3xl tracking-[-0.035em]"
             >
               {t(link.label)}
             </a>

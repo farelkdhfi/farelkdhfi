@@ -24,16 +24,16 @@ const Contact = () => {
 
   return (
     <footer id="contact" data-tone="dark" className="overflow-hidden">
-      <div className="shell pt-28 sm:pt-40">
+      <div className="shell pt-32 sm:pt-44">
         <div className="grid grid-cols-1 items-center gap-x-10 lg:grid-cols-[1.35fr_1fr]">
           <h2 className="display">{t(ui.contact.title)}</h2>
           <LiquidStage mode="contact" className="order-first -mt-16 mb-4 h-80 sm:h-[26rem] lg:order-none lg:my-0 lg:h-[32rem]" />
         </div>
 
         <div className="mt-12 flex flex-col justify-between gap-10 lg:mt-16 lg:flex-row lg:items-end">
-          <p className="max-w-md text-lg text-muted">{t(ui.contact.text)}</p>
+          <p className="max-w-sm text-muted">{t(ui.contact.text)}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            <a href={`mailto:${email}`} className="text-link break-all text-2xl tracking-[-0.03em] sm:text-4xl">
+            <a href={`mailto:${email}`} className="text-link break-all text-xl tracking-[-0.025em] sm:text-2xl">
               {email}
             </a>
             <button type="button" onClick={copy} className="py-2 text-muted transition-colors hover:text-ink">
@@ -42,7 +42,7 @@ const Contact = () => {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-4 border-t border-line py-8 text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-24 flex flex-col gap-4 border-t border-line py-8 text-[0.9375rem] text-muted sm:mt-32 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Setia Farel Kadhafi</p>
           <div className="flex flex-wrap gap-x-7 gap-y-2">
             {socials.map((social) => (

@@ -11,11 +11,11 @@ const Skills = () => {
   useEffect(() => setStageLayer(active), [active]);
 
   return (
-    <section id="skills" data-tone="dark" className="py-28 sm:py-40">
+    <section id="skills" data-tone="dark" className="pt-32 [--foot:8rem] sm:pt-48 sm:[--foot:12rem]">
       <div className="shell grid grid-cols-1 gap-x-16 lg:grid-cols-2">
         <div className="lg:col-start-2 lg:row-start-1">
           <h2 className="section-title">{t(ui.skills.title)}</h2>
-          <p className="mt-6 max-w-md text-lg text-muted">{t(ui.skills.intro)}</p>
+          <p className="mt-5 max-w-sm text-muted">{t(ui.skills.intro)}</p>
         </div>
 
         <LiquidStage
@@ -35,7 +35,7 @@ const Skills = () => {
                     aria-expanded={open}
                     aria-controls={`panel-${layer.id}`}
                     onClick={() => setActive(open ? null : layer.id)}
-                    className={`w-full py-5 text-left text-3xl tracking-[-0.04em] transition-colors duration-300 sm:text-4xl ${
+                    className={`w-full py-5 text-left text-xl tracking-[-0.025em] transition-colors duration-300 sm:text-2xl ${
                       open ? 'text-ink' : 'text-muted hover:text-ink'
                     }`}
                   >
@@ -50,10 +50,12 @@ const Skills = () => {
                   className="fold"
                 >
                   <div>
-                    <p className="max-w-lg text-muted">{t(layer.text)}</p>
-                    <ul className="flex flex-wrap gap-x-6 gap-y-1.5 pb-8 pt-5 text-lg">
+                    <p className="max-w-md text-[0.9375rem] text-muted">{t(layer.text)}</p>
+                    <ul className="flex flex-wrap gap-2 pb-8 pt-5 text-[0.9375rem]">
                       {layer.skills.map((skill) => (
-                        <li key={skill}>{skill}</li>
+                        <li key={skill} className="rounded-full border border-line px-4 py-1.5">
+                          {skill}
+                        </li>
                       ))}
                     </ul>
                   </div>

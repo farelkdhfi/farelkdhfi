@@ -35,7 +35,7 @@
   }
 
   body {
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
@@ -49,6 +49,24 @@
      under a fully opaque fixed layer. */
   header[data-tone] {
     background-color: color-mix(in srgb, var(--ground) 98%, transparent);
+  }
+
+  /* Each section slides over the one before it with a curved top edge, which
+     needs the same amount of room at the foot of every section. */
+  :root {
+    --curve: clamp(2rem, 4.5vw, 4rem);
+  }
+
+  main > [data-tone] {
+    position: relative;
+    padding-bottom: calc(var(--foot) + var(--curve));
+  }
+
+  main > [data-tone] + [data-tone],
+  main + [data-tone] {
+    position: relative;
+    margin-top: calc(var(--curve) * -1);
+    border-radius: var(--curve) var(--curve) 0 0;
   }
 
   h1,
@@ -69,7 +87,7 @@
   :focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 4px;
-    border-radius: 2px;
+    border-radius: 0.5rem;
   }
 
   ::selection {
@@ -82,22 +100,29 @@
   .shell {
     margin-inline: auto;
     width: 100%;
-    max-width: 96rem;
-    padding-inline: clamp(1.25rem, 3.4vw, 3.5rem);
+    max-width: 90rem;
+    padding-inline: clamp(1.5rem, 5.5vw, 5.5rem);
   }
 
   .display {
-    font-size: clamp(2.65rem, 6.1vw, 6.5rem);
+    font-size: clamp(2.1rem, 3.9vw, 4rem);
     font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.05em;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
   }
 
   .section-title {
-    font-size: clamp(2.4rem, 5vw, 5rem);
+    font-size: clamp(1.9rem, 3vw, 3rem);
     font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.045em;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  /* One radius for every picture and panel. */
+  .frame {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: clamp(1.1rem, 2vw, 1.75rem);
   }
 
   .text-link {
