@@ -1,20 +1,18 @@
-import { useState } from 'react';
-import { featuredProjects, moreProjects, ui } from '../data/content';
+import { featuredProjects, ui } from '../data/content';
 import { usePreferences } from '../preferences/context';
 import LiquidStage from './LiquidStage';
+import ProjectWheel from './ProjectWheel';
 
 const external = { target: '_blank', rel: 'noreferrer' };
 
-const Facts = ({ facts, large = false }) => {
+const Facts = ({ facts }) => {
   const { t } = usePreferences();
   return (
-    <dl className={`grid grid-cols-2 gap-x-8 ${large ? 'w-full gap-y-10' : 'gap-y-7'}`}>
+    <dl className="grid grid-cols-2 gap-x-8 gap-y-7">
       {facts.map((fact) => (
         <div key={fact.label.en} className="flex flex-col-reverse justify-end">
           <dt className="mt-1.5 max-w-44 text-[0.9375rem] leading-snug text-muted">{t(fact.label)}</dt>
-          <dd className={`tabular-nums tracking-[-0.035em] ${large ? 'text-4xl leading-none lg:text-5xl' : 'text-2xl leading-none'}`}>
-            {t(fact.value)}
-          </dd>
+          <dd className="text-2xl leading-none tabular-nums tracking-[-0.035em]">{t(fact.value)}</dd>
         </div>
       ))}
     </dl>
@@ -22,22 +20,20 @@ const Facts = ({ facts, large = false }) => {
 };
 
 const Shot = ({ project }) => {
-  if (!project.image) {
-    return (
-      <div className="frame flex items-center border-transparent bg-surface px-7 py-12 sm:aspect-video sm:p-12">
-        <Facts facts={project.facts} large />
-      </div>
-    );
-  }
+  const image = (
+    <img
+      src={project.image}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      className="size-full object-cover object-top"
+    />
+  );
+  // Internal systems have a picture but nowhere to link to.
+  if (!project.url) return <div className="frame aspect-video bg-surface">{image}</div>;
   return (
     <a href={project.url} {...external} tabIndex={-1} aria-hidden="true" className="frame block aspect-video bg-surface">
-      <img
-        src={project.image}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        className="size-full object-cover object-top"
-      />
+      {image}
     </a>
   );
 };
@@ -114,72 +110,16 @@ const PairedProject = ({ project }) => {
       <div className="mt-8">
         <Heading project={project} />
         <p className="mt-6 text-lg leading-normal">{t(project.summary)}</p>
+        {project.facts.length > 0 && (
+          <div className="mt-8">
+            <Facts facts={project.facts} />
+          </div>
+        )}
         <Points project={project} />
         <p className="mb-7 mt-4 text-[0.9375rem] text-muted">{project.tech.join(', ')}</p>
         <Links project={project} />
       </div>
     </article>
-  );
-};
-
-const MoreProjects = () => {
-  const { t } = usePreferences();
-  const [current, setCurrent] = useState(0);
-
-  return (
-    <div className="mt-36 sm:mt-56">
-      <h3 className="text-2xl tracking-[-0.03em] sm:text-3xl">{t(ui.work.moreTitle)}</h3>
-
-      <div className="mt-12 grid grid-cols-1 gap-x-20 lg:grid-cols-[1fr_minmax(0,30rem)]">
-        <ul className="border-b border-line">
-          {moreProjects.map((project, index) => (
-            <li key={project.title} className="border-t border-line">
-              <a
-                href={project.url}
-                {...external}
-                onMouseEnter={() => setCurrent(index)}
-                onFocus={() => setCurrent(index)}
-                className={`flex items-start gap-5 py-6 transition-opacity duration-300 ${
-                  index === current ? '' : 'lg:opacity-55'
-                }`}
-              >
-                <img
-                  src={project.image}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/3] w-24 shrink-0 rounded-xl border border-line object-cover object-top sm:w-32 lg:hidden"
-                />
-                <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <span className="text-lg tracking-[-0.02em]">{project.title}</span>
-                    <span className="tabular-nums">{project.year}</span>
-                  </span>
-                  <span className="mt-1 block max-w-[34rem] text-[0.9375rem] leading-normal">{t(project.desc)}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="hidden lg:block" aria-hidden="true">
-          <div className="frame sticky top-28 aspect-video bg-surface">
-            {moreProjects.map((project, index) => (
-              <img
-                key={project.title}
-                src={project.image}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-500 ${
-                  index === current ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
   );
 };
 
@@ -208,7 +148,7 @@ const Projects = () => {
           </div>
         </div>
 
-        <MoreProjects />
+        <ProjectWheel />
       </div>
     </section>
   );

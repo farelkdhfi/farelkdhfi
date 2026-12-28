@@ -187,6 +187,145 @@
     overflow: hidden;
     min-height: 0;
   }
+
+  /* The project wheel. src/wheel/wheel.js places the cards; this only sets
+     the space around them: detail below the wheel, or beside it when wide. */
+  .wheel {
+    position: relative;
+  }
+
+  .wheel-room {
+    height: min(100vw - 3rem, 38rem);
+  }
+
+  .wheel-caption {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: var(--muted);
+    transition: opacity 0.3s;
+  }
+
+  .wheel[data-open='true'] .wheel-caption {
+    opacity: 0;
+  }
+
+  .wheel-copy {
+    min-height: 19rem;
+    padding-top: 1.75rem;
+  }
+
+  @media (width >= 64rem) {
+    .wheel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    .wheel-room {
+      grid-area: 1 / 1 / 2 / 3;
+      height: clamp(34rem, 46vw, 42rem);
+    }
+
+    .wheel-caption {
+      grid-area: 2 / 1 / 3 / 3;
+    }
+
+    .wheel-detail {
+      grid-area: 1 / 2 / 3 / 3;
+      grid-template-rows: 1fr;
+    }
+  }
+
+  .wheel-scene {
+    position: absolute;
+    inset: 0;
+    perspective: 1800px;
+    /* One shared 3D space, so every card overlaps the next all the way round. */
+    transform-style: preserve-3d;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .wheel[data-ready] .wheel-scene {
+    visibility: visible;
+  }
+
+  .wheel-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--card-w);
+    height: var(--card-h);
+    border-radius: clamp(1.1rem, 2vw, 1.75rem);
+    transform-style: preserve-3d;
+    will-change: transform;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+
+  .wheel-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    backface-visibility: hidden;
+  }
+
+  .wheel-front {
+    container-type: inline-size;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 6%;
+    text-align: right;
+    box-shadow: 0 0 calc(var(--card-w) * 0.07) rgb(0 0 0 / 0.32), inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  }
+
+  .wheel-front > span {
+    font-size: var(--name);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+
+  /* The picture is only needed once its card is on the way out. */
+  .wheel-back {
+    transform: rotateY(180deg);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    visibility: hidden;
+  }
+
+  .wheel-card[data-out] .wheel-back {
+    visibility: visible;
+  }
+
+  .wheel-text > * {
+    animation: wheel-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .wheel-text > :nth-child(2) {
+    animation-delay: 0.05s;
+  }
+
+  .wheel-text > :nth-child(3) {
+    animation-delay: 0.1s;
+  }
+
+  .wheel-text > :nth-child(4) {
+    animation-delay: 0.16s;
+  }
+
+  .wheel-text > :nth-child(5) {
+    animation-delay: 0.22s;
+  }
+
+  @keyframes wheel-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.9rem);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -199,5 +338,6 @@
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
   }
 }

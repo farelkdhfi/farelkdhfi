@@ -2,6 +2,7 @@ import duonear from '../assets/projectsImg/duonear.webp';
 import hakimAI from '../assets/projectsImg/hakimAI.webp';
 import javascriptBooks from '../assets/projectsImg/javascriptBooks.webp';
 import lampiranCepat from '../assets/projectsImg/lampiranCepatAI.webp';
+import magessa from '../assets/projectsImg/magessa.webp';
 import monisStudio from '../assets/projectsImg/monis-studio.webp';
 import neoBooth from '../assets/projectsImg/neobooth.webp';
 import notetily from '../assets/projectsImg/notetily.webp';
@@ -78,6 +79,9 @@ export const ui = {
       id: 'Sistem internal, jadi kode sumber dan demonya tidak dipublikasikan.',
     },
     moreTitle: { en: 'More projects', id: 'Proyek lainnya' },
+    pick: { en: 'Pick a card to see the project', id: 'Pilih kartu untuk melihat proyeknya' },
+    source: { en: 'Source code', id: 'Kode sumber' },
+    close: { en: 'Close', id: 'Tutup' },
   },
   skills: {
     title: { en: 'What I work with', id: 'Yang saya kuasai' },
@@ -191,7 +195,7 @@ export const featuredProjects = [
       { value: '5', label: { en: 'user roles', id: 'peran pengguna' } },
     ],
     tech: ['React', 'Node.js', 'Express.js', 'PostgreSQL', 'Supabase', 'JWT', 'Puppeteer'],
-    image: null,
+    image: magessa,
     url: null,
     links: [],
   },
@@ -225,9 +229,15 @@ export const featuredProjects = [
   },
 ];
 
+/*
+ * `card` is the front of the project's card on the wheel: its name split into
+ * lines, and a background and text colour taken from the project's own site.
+ */
 export const moreProjects = [
   {
     title: 'MONIS Studio',
+    card: { lines: ['MONIS', 'Studio'], ground: '#264536', ink: '#f4f6ef' },
+    tech: ['Next.js', 'TypeScript', 'Three.js', 'Tailwind CSS'],
     year: '2026',
     image: monisStudio,
     url: 'https://github.com/farelkdhfi/monis-studio',
@@ -238,6 +248,8 @@ export const moreProjects = [
   },
   {
     title: 'HakimAI',
+    card: { lines: ['Hakim', 'AI'], ground: '#b01f29', ink: '#fff' },
+    tech: ['Next.js', 'React Three Fiber', 'Groq', 'ONNX Runtime', 'Zustand'],
     year: '2026',
     image: hakimAI,
     url: 'https://courtroom-ai-simulator.vercel.app/',
@@ -248,6 +260,8 @@ export const moreProjects = [
   },
   {
     title: 'TouchlessOS',
+    card: { lines: ['Touchless', 'OS'], ground: '#2456d6', ink: '#fff' },
+    tech: ['React', 'React Three Fiber', 'MediaPipe', 'Tailwind CSS'],
     year: '2025',
     image: touchless,
     url: 'https://hand-robot-virtual-3d.vercel.app/',
@@ -258,6 +272,8 @@ export const moreProjects = [
   },
   {
     title: 'LampiranCepat.AI',
+    card: { lines: ['Lampiran', 'Cepat.AI'], ground: '#0b0b0b', ink: '#fff' },
+    tech: ['Next.js', 'TypeScript', 'Gemini', 'Docxtemplater'],
     year: '2025',
     image: lampiranCepat,
     url: 'https://lampiran-cepat-ai.vercel.app/',
@@ -268,6 +284,8 @@ export const moreProjects = [
   },
   {
     title: 'Notetily',
+    card: { lines: ['Notetily'], ground: '#f7f7f5', ink: '#0b0b0b' },
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'TanStack Query', 'Tiptap', 'React Flow'],
     year: '2025',
     image: notetily,
     url: 'https://notetily.vercel.app/',
@@ -278,6 +296,8 @@ export const moreProjects = [
   },
   {
     title: 'NeoBooth',
+    card: { lines: ['Neo', 'Booth'], ground: '#d3cec7', ink: '#141414' },
+    tech: ['React', 'MediaPipe', 'Framer Motion', 'Tailwind CSS'],
     year: '2025',
     image: neoBooth,
     url: 'https://github.com/farelkdhfi/photo-booth-app',
@@ -288,6 +308,8 @@ export const moreProjects = [
   },
   {
     title: 'TaskFlow',
+    card: { lines: ['Task', 'Flow'], ground: '#1a1538', ink: '#d5ceff' },
+    tech: ['React', 'Zustand', 'dnd-kit', 'Tailwind CSS'],
     year: '2025',
     image: taskFlow,
     url: 'https://github.com/farelkdhfi/task-flow',
@@ -298,16 +320,20 @@ export const moreProjects = [
   },
   {
     title: 'JavaScript Books',
+    card: { lines: ['JavaScript', 'Books'], ground: '#ecd678', ink: '#141414' },
+    tech: ['React', 'PrismJS', 'Framer Motion', 'Tailwind CSS'],
     year: '2025',
     image: javascriptBooks,
     url: 'https://github.com/farelkdhfi/javascript-books',
     desc: {
-      en: 'JavaScript lessons with a built-in code editor and 3D visuals.',
-      id: 'Pelajaran JavaScript dengan editor kode bawaan dan visual 3D.',
+      en: 'JavaScript lessons with a built-in code editor.',
+      id: 'Pelajaran JavaScript dengan editor kode bawaan.',
     },
   },
   {
     title: 'TEES E-Commerce',
+    card: { lines: ['TEES'], ground: '#1f7a5a', ink: '#fff' },
+    tech: ['React', 'GSAP', 'Swiper', 'Tailwind CSS'],
     year: '2025',
     image: tees,
     url: 'https://tees-lombawdc.vercel.app/',
@@ -318,6 +344,8 @@ export const moreProjects = [
   },
   {
     title: 'Tasikmalaya Smart City',
+    card: { lines: ['Tasikmalaya', 'Smart City'], ground: '#ee9434', ink: '#141414' },
+    tech: ['React', 'Three.js', 'Leaflet', 'Recharts', 'Tailwind CSS'],
     year: '2024',
     image: tasik,
     url: 'https://github.com/farelkdhfi/tasikmalaya-smart-city',
