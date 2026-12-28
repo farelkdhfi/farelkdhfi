@@ -25,6 +25,14 @@ export const socials = [
   { name: 'X', url: 'https://x.com/farelkdhfi' },
 ];
 
+const skripsimuMetrics = {
+  signups: { en: '1,311', id: '1.311' },
+  campuses: '260+',
+  score: { en: '4.25/5', id: '4,25/5' },
+  ratings: '840+',
+  paidOrders: '59',
+};
+
 export const ui = {
   meta: {
     title: {
@@ -52,8 +60,8 @@ export const ui = {
       id: 'Saya membangun produk web, dari antarmuka hingga database.',
     },
     intro: {
-      en: 'I’m Setia Farel Kadhafi, a full stack developer in Indonesia and co-founder of Skripsimu, a document tool with 600+ users across 170+ campuses. I’m open to new roles, including remote.',
-      id: 'Saya Setia Farel Kadhafi, full stack developer di Indonesia dan co-founder Skripsimu, layanan dokumen dengan 600+ pengguna di 170+ kampus. Saya terbuka untuk peran baru, termasuk remote.',
+      en: `I’m Setia Farel Kadhafi, a full stack developer in Indonesia and co-founder of Skripsimu, a document tool with ${skripsimuMetrics.signups.en} organic sign-ups from ${skripsimuMetrics.campuses} campuses. I’m open to new roles, including remote.`,
+      id: `Saya Setia Farel Kadhafi, full stack developer di Indonesia dan co-founder Skripsimu, layanan dokumen dengan ${skripsimuMetrics.signups.id} pendaftar organik dari ${skripsimuMetrics.campuses} kampus. Saya terbuka untuk peran baru, termasuk remote.`,
     },
     work: { en: 'See my work', id: 'Lihat karya' },
     contact: { en: 'Email me', id: 'Kirim email' },
@@ -118,12 +126,12 @@ export const featuredProjects = [
       ],
     },
     facts: [
-      { value: '600+', label: { en: 'users', id: 'pengguna' } },
-      { value: '170+', label: { en: 'campuses', id: 'kampus' } },
-      { value: { en: '4.3/5', id: '4,3/5' }, label: { en: 'from 490+ ratings', id: 'dari 490+ penilaian' } },
-      { value: '59', label: { en: 'paid orders', id: 'pesanan berbayar' } },
+      { value: skripsimuMetrics.signups, label: { en: 'organic sign-ups', id: 'pendaftar organik' } },
+      { value: skripsimuMetrics.campuses, label: { en: 'campuses', id: 'kampus' } },
+      { value: skripsimuMetrics.score, label: { en: `from ${skripsimuMetrics.ratings} ratings`, id: `dari ${skripsimuMetrics.ratings} penilaian` } },
+      { value: skripsimuMetrics.paidOrders, label: { en: 'paid orders', id: 'pesanan lunas' } },
     ],
-    tech: ['Next.js', 'TypeScript', 'Web Workers', 'IndexedDB', 'PostgreSQL', 'Prisma', 'Midtrans', 'Vitest'],
+    tech: ['Next.js', 'TypeScript', 'Web Workers', 'IndexedDB', 'PostgreSQL', 'Prisma', 'Midtrans', 'Jest', 'Playwright', 'GitHub Actions'],
     image: skripsimu,
     url: 'https://skripsimu.com/',
     links: [],
@@ -356,7 +364,7 @@ export const skillLayers = [
       en: 'What keeps it all together: unit to end-to-end tests, CI, containers, and error monitoring.',
       id: 'Yang menjaga semuanya tetap utuh: tes dari unit hingga end-to-end, CI, container, dan pemantauan error.',
     },
-    skills: ['Vitest', 'Playwright', 'GitHub Actions', 'Docker', 'Sentry', 'Vercel'],
+    skills: ['Jest', 'Vitest', 'Playwright', 'GitHub Actions', 'Docker', 'Sentry', 'Vercel'],
   },
 ];
 
@@ -368,16 +376,16 @@ export const jobs = [
     place: 'Indonesia',
     points: {
       en: [
-        'Launched a commercial SaaS with 600+ users across 170+ campuses, rated 4.3/5 from 490+ ratings, with 59 paid orders as of December 2026.',
+        `Reached ${skripsimuMetrics.signups.en} organic sign-ups from ${skripsimuMetrics.campuses} campuses and ${skripsimuMetrics.paidOrders} paid orders by December 2026. Skripsimu averaged ${skripsimuMetrics.score.en} from ${skripsimuMetrics.ratings} ratings.`,
         'Designed the in-browser DOCX formatting engine and AI-powered thesis defense practice.',
         'Built resumable orders, trial controls, verified payment webhooks, partner pricing, and admin analytics.',
-        'Wrote automated tests for the core formatting logic.',
+        'Configured GitHub Actions to run 106 automated tests (100 Jest and 6 Playwright).',
       ],
       id: [
-        'Meluncurkan SaaS komersial dengan 600+ pengguna di 170+ kampus, rating 4,3/5 dari 490+ penilaian, dan 59 pesanan berbayar per Desember 2026.',
+        `Hingga Desember 2026, Skripsimu mencatat ${skripsimuMetrics.signups.id} pendaftar organik dari ${skripsimuMetrics.campuses} kampus dan ${skripsimuMetrics.paidOrders} pesanan lunas. Nilai rata-ratanya ${skripsimuMetrics.score.id} dari ${skripsimuMetrics.ratings} penilaian.`,
         'Merancang mesin pemformat DOCX di browser dan latihan sidang skripsi berbasis AI.',
         'Membangun pesanan yang bisa dilanjutkan, pembatasan uji coba, webhook pembayaran terverifikasi, harga mitra, dan analitik admin.',
-        'Menulis tes otomatis untuk logika inti pemformatan.',
+        'Mengatur GitHub Actions untuk menjalankan 106 tes otomatis (100 Jest dan 6 Playwright).',
       ],
     },
   },

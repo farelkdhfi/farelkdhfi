@@ -13,12 +13,13 @@ Full Stack Developer focused on building end-to-end products with Next.js, React
 
 Commercial SaaS for academic document formatting, presentation generation, and AI-powered thesis-defense preparation.
 
-- Launched a product with **600+ users across 170+ campuses, 4.3/5 from 490+ ratings, and 59 paid orders** (December 2026).
+- Reached **1,311 organic sign-ups from 260+ campuses** and **59 paid orders** by December 2026. Skripsimu averaged **4.25/5 from 840+ ratings**.
 - Architected a privacy-first DOCX formatter using Office Open XML, Web Workers, and browser-side processing.
 - Built resumable order flows with IndexedDB, document-fingerprint-based trial controls, tiered partner pricing, and Midtrans payment integration with webhook signature verification.
-- Developed administrative analytics and unit tests for core formatting logic.
+- Built an admin dashboard to track orders, payments, processing status, ratings, and campus distribution.
+- Configured GitHub Actions to run **106 automated tests** (100 Jest and 6 Playwright) covering DOCX formatting, PPTX exports, payment webhooks, and session recovery.
 
-**Stack:** Next.js, React, TypeScript, Web Workers, IndexedDB, PostgreSQL, Supabase, Prisma, Midtrans, Vitest.
+**Stack:** Next.js, React, TypeScript, Web Workers, IndexedDB, PostgreSQL, Supabase, Prisma, Midtrans, Jest, Playwright, GitHub Actions.
 
 Source code is private.
 
